@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-kicker">拆个计划 · 微信小程序</view>
+    <view class="hero-title">云端接入自检</view>
+    <view class="hero-sub">先把 静默登录 / 云端状态 / AI 对话 + 每日额度 跑通；11 屏界面会在这之后逐屏迁移过来。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">① 静默登录（openid，用户零操作）</view>
+    <view wx:if="{{loading}}" class="muted">正在静默登录…</view>
+    <view wx:elif="{{loginError}}" class="err">登录失败：{{loginError}}</view>
+    <block wx:else>
+      <view class="kv"><text>openid</text><text class="mono">{{openid}}</text></view>
+      <view class="kv"><text>首次建档</text><text>{{createdAtText}}</text></view>
+      <view class="kv"><text>今日对话</text><text>剩余 {{quotaLeft}}/{{limit}} 次</text></view>
+      <view class="kv"><text>今日其他 AI</text><text>剩余 {{aiQuotaLeft}} 次（上限 150）</text></view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-title">② 云端状态（states 集合）</view>
+    <view class="muted">{{stateInfo}}</view>
+    <view class="btn-row">
+      <button id="btnRead" class="btn ghost" bindtap="readState">读取云端</button>
+      <button id="btnWrite" class="btn" bindtap="writeState">写入自检数据</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">③ 问问阿拆（云函数调用 · 每日 10 次由服务端强制）</view>
+    <textarea id="aiInput" class="input" value="{{aiInput}}" bindinput="onAiInput" maxlength="500" auto-height placeholder="想问什么？比如：今天还有什么没做？"></textarea>
+    <view class="btn-row">
+      <button id="btnSend" class="btn" bindtap="sendAi" loading="{{aiBusy}}" disabled="{{aiBusy}}">发送</button>
+      <button id="btnName" class="btn ghost" bindtap="testName">试一下 AI 起名</button>
+    </view>
+    <view wx:if="{{replyText}}" class="reply">{{replyText}}</view>
+    <view wx:if="{{replyMeta}}" class="muted">{{replyMeta}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">④ 迁移进度</view>
+    <view wx:for="{{steps}}" wx:key="name" class="step {{item.done ? 'done' : ''}}">
+      <text class="dot"></text><text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="foot">本页是接入自检占位页；11 屏 UI 迁移完成后替换为正式页面。</view>
+<badge-toast id="badgeToast" />
+</view>

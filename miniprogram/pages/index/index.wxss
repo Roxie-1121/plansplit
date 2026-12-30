@@ -1,0 +1,45 @@
+.page { padding: 30.8rpx 30.8rpx 88rpx; background:
+  radial-gradient(700rpx 520rpx at -10% -8%, rgba(232, 150, 90, .40), transparent 70%),
+  radial-gradient(560rpx 420rpx at 110% -2%, rgba(78, 127, 181, .18), transparent 70%),
+  #F9F5EE; min-height: 100vh; box-sizing: border-box; }
+.hero { padding: 19.8rpx 8.8rpx 28.6rpx; }
+.hero-kicker { font-size: 24.2rpx; letter-spacing: 2rpx; color: var(--orange-deep); font-weight: 700; }
+.hero-title { margin-top: 8.8rpx; font-size: 48.4rpx; font-weight: 800; letter-spacing: 1rpx; }
+.hero-sub { margin-top: 11rpx; font-size: 26.4rpx; color: var(--ink-dim); line-height: 1.6; }
+.card { margin-top: 26.4rpx; padding: 30.8rpx; border-radius: 28rpx; background: var(--card);
+  border: 1rpx solid var(--line); box-shadow: 0 12rpx 30rpx rgba(80, 55, 25, .08); }
+.card-title { font-size: 30.8rpx; font-weight: 800; margin-bottom: 17.6rpx; }
+.kv { display: flex; justify-content: space-between; gap: 22rpx; padding: 11rpx 0; font-size: 27.5rpx; color: var(--ink-dim); }
+.kv text:last-child { color: var(--ink); font-weight: 600; }
+.mono { font-family: Menlo, Consolas, monospace; font-size: 24.2rpx; word-break: break-all; }
+.muted { font-size: 26.4rpx; color: var(--ink-faint); line-height: 1.6; }
+.err { font-size: 26.4rpx; color: #C0563B; line-height: 1.6; }
+.btn-row { display: flex; gap: 19.8rpx; margin-top: 22rpx; }
+.btn { flex: 1; margin: 0; padding: 0 17.6rpx; height: 84rpx; line-height: 92.4rpx; border-radius: 24rpx; border: none;
+  font-size: 29.7rpx; font-weight: 700; color: #FFF8EF;
+  background: linear-gradient(160deg, #F3A76F, #E8965A 60%, #CE7A38);
+  box-shadow: 0 8rpx 18rpx rgba(232, 150, 90, .30); }
+.btn::after { border: none; }
+.btn.ghost { color: var(--ink-dim); background: rgba(255, 255, 255, .65); border: 1rpx solid var(--line); box-shadow: none; }
+.input { box-sizing: border-box; width: 100%; min-height: 96rpx; margin-top: 8.8rpx; padding: 22rpx 24.2rpx; border-radius: 22rpx;
+  background: rgba(27, 29, 33, .035); border: 1rpx solid rgba(27, 29, 33, .06); font-size: 28.6rpx; line-height: 1.6; }
+.reply { margin-top: 22rpx; padding: 24.2rpx 26.4rpx; border-radius: 22rpx 8rpx 22rpx 22rpx; background: linear-gradient(160deg, #F3A76F, #E8965A);
+  color: #FFF8EF; font-size: 29.7rpx; line-height: 1.65; white-space: pre-wrap; }
+.step { display: flex; align-items: center; gap: 15.4rpx; padding: 13.2rpx 0; font-size: 27.5rpx; color: var(--ink-dim); }
+.step .dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: rgba(27, 29, 33, .15); flex: none; }
+.step.done { color: var(--ink); font-weight: 600; }
+.step.done .dot { background: #3E9B5A; }
+.foot { margin-top: 33rpx; text-align: center; font-size: 24.2rpx; color: var(--ink-faint); line-height: 1.7; }
+
+/* 占位页（下一批替换成正式屏） */
+.ph { min-height: 100vh; box-sizing: border-box; padding: 132rpx 52.8rpx 286rpx;
+  background: radial-gradient(620rpx 480rpx at -10% -4%, rgba(232,150,90,.30), transparent 70%),
+    radial-gradient(520rpx 420rpx at 108% 8%, rgba(78,127,181,.16), transparent 70%), #FAF8F3; }
+.ph-kicker { font-size: 24.2rpx; letter-spacing: 3rpx; color: var(--orange-deep); font-weight: 700; }
+.ph-title { margin-top: 15.4rpx; font-size: 61.6rpx; font-weight: 800; letter-spacing: 1rpx; }
+.ph-desc { display: block; margin-top: 22rpx; font-size: 29.7rpx; line-height: 1.7; color: var(--ink-dim); }
+.ph-card { margin-top: 52.8rpx; padding: 35.2rpx; border-radius: 32rpx; background: var(--card); border: 1rpx solid var(--line); box-shadow: var(--sh-card-sm); font-size: 27.5rpx; color: var(--ink-faint); line-height: 1.7; }
+
+/* 本页样式主要用 app.wxss 的通用类，这里只放少量补充 */
+.card { animation: rise .32s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10rpx); } to { opacity: 1; transform: none; } }

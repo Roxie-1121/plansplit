@@ -1,0 +1,25 @@
+/* 拆个计划 · 小程序全局样式（奶白底 + 暖橙，跟 H5 原型同源） */
+page {
+  --ink: #1B1D21;
+  --ink-dim: #6E7178;
+  --ink-faint: #A4A79F;
+  --orange: #E8965A;
+  --orange-deep: #C97B3D;
+  --orange-dim: rgba(232, 150, 90, .14);
+  --blue: #4E7FB5;
+  --done: #4E9E63;
+  --track: #ECE7DD;
+  --line: rgba(255, 255, 255, .85);
+  --card: rgba(255, 255, 255, .62);
+  --card-hi: rgba(255, 255, 255, .82);
+  --sh-card-sm: 12rpx 16rpx 36rpx rgba(27, 29, 33, .09), 4rpx 6rpx 14rpx rgba(27, 29, 33, .05);
+  background: #F7F1E7;
+  color: var(--ink);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  font-size: 30.8rpx;
+}
+
+/* 全局字重：非提示类文字统一加粗；小灰字保持 400 */
+page { font-weight: 600; }
+input, textarea { font-weight: 600; }
+.h5-small, .h5-i, .h5-p, .fnote, .fnote2, .mul-hint, .jr-hint, .ai-note, .ai-wait-line, .ai-wait-quote, .sh-lb-hint, .empty-txt, .pep .meta, .task .tsub, .chat-ph, .sys-line, .day-sep, .heat-lg, .topbar .topbar-sub, .du, .drow .dmin { font-weight: 400; }

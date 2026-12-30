@@ -1,0 +1,9 @@
+/* H5 作品展示版：隐藏原型侧栏/测试条，保留手机主体 */
+.side { display: none !important; }
+body.app { justify-content: center; }
+@media (min-width: 521px) {
+  body.app { padding: 28px 16px 40px; }
+}
+@media (max-width: 520px) {
+  .phone { max-width: 100vw; }
+}

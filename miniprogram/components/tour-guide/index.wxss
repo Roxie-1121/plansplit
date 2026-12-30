@@ -1,0 +1,11 @@
+.coach { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 9999; overflow: hidden; }
+.cring { position: absolute; border-radius: 32rpx; border: 4rpx solid rgba(255,255,255,.92); box-shadow: 0 0 0 10000px rgba(22,16,8,.55); pointer-events: none; }
+.cbub { position: absolute; left: 32rpx; right: 32rpx; bottom: calc(188rpx + env(safe-area-inset-bottom)); display: flex; align-items: flex-start; gap: 22rpx; background: #FFFDF7; border-radius: 36rpx; padding: 30.8rpx 30.8rpx 28.6rpx; box-shadow: 0 24rpx 60rpx rgba(0,0,0,.28); }
+.cbub.top { bottom: auto; top: calc(172rpx + env(safe-area-inset-top)); }
+.cava { width: 84rpx; height: 84rpx; border-radius: 50%; overflow: hidden; flex: none; background: #F4E7D2; }
+.cava-img { width: 100%; height: 100%; display: block; }
+.cmain { flex: 1; min-width: 0; }
+.ctitle { font-size: 29.7rpx; font-weight: 700; color: #3B3226; margin-bottom: 8.8rpx; }
+.ctext { font-size: 27.5rpx; line-height: 1.75; color: #5A4E3E; }
+.chint { margin-top: 15.4rpx; font-size: 23.1rpx; color: var(--orange-deep); letter-spacing: 1rpx; }
+.cskip { flex: none; position: absolute; right: 24rpx; top: 20rpx; padding: 8.8rpx 15.4rpx; font-size: 23.1rpx; color: #A9957B; }

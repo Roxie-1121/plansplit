@@ -1,0 +1,39 @@
+@import "../../styles/proto.wxss";
+
+/* H5 内联 SVG → PNG 的等效尺寸 */
+.navbar .back .back-ic { width: 34rpx; height: 34rpx; display: block; }
+.cand .chk2 .chk-ic { width: 26rpx; height: 26rpx; display: block; }
+.cand .chk2.off .chk-ic { display: none; }
+.gi-ph { color: #B7B2A4; font-weight: 400; }
+
+/* H5 input[type=range] 的小程序等效滑杆（wrow 内） */
+.wrow .wrange { position: relative; flex: 1; min-width: 0; height: 32rpx; display: flex; align-items: center; background: transparent; border-radius: 0; }
+.wrow .wr-track { position: absolute; left: 0; right: 0; height: 8rpx; border-radius: 4rpx; background: var(--track); overflow: hidden; }
+.wrow .wr-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4rpx; background: linear-gradient(90deg, #F2A26C, var(--orange)); }
+.wrow .wr-knob { position: absolute; top: 50%; width: 30rpx; height: 30rpx; border-radius: 50%; background: #FFF; border: 5rpx solid var(--orange); transform: translate(-50%, -50%); box-shadow: 0 4rpx 12rpx rgba(27,29,33,.2); box-sizing: border-box; }
+
+/* canvas 版生长树（H5 .split-tree） */
+canvas.split-tree { display: block; width: 100%; height: 516rpx; margin-top: 26.4rpx; }
+
+/* 2. 计划名称/日期/天数输入：给足高度，字不再上下被裁（名称上限同步放宽到 12 字） */
+.fv-inp { height: 68rpx; line-height: 74.8rpx; padding: 0; box-sizing: border-box; }
+/* 3. 第 3 步「生成预览」悬浮在屏幕下方，不用滚过全部任务 */
+.wiz-preview-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 20rpx 32rpx calc(28rpx + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(250,248,243,0), rgba(250,248,243,.96) 32%); }
+.wiz-preview-dock .btn-full { width: 100%; margin: 0; }
+
+/* 加载页等待预设 + 底部轮播小语录 */
+.wiz-wait-line { margin-top: 15.4rpx; text-align: center; font-size: 24.2rpx; color: var(--ink-dim); }
+.wiz-wait-quote { margin-top: 24.2rpx; text-align: center; font-size: 27.5rpx; font-weight: 700; color: var(--orange-deep); min-height: 34rpx; }
+
+/* 新建计划第 1 步气泡的补充说明：单独一行、灰色、缩小 */
+.pep .bub-note { margin-top: 8.8rpx; padding-left: 4.4rpx; font-size: 24.2rpx; line-height: 1.5; font-weight: 400; color: #8B7C6B; }
+
+/* 预设模板：固定 4 列网格，8 个模板永远排成两行 4+4 */
+.chips-scroll { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13.2rpx; overflow: visible; }
+.chips-scroll .chip2 { width: 100%; box-sizing: border-box; text-align: center; padding: 19.8rpx 8.8rpx; font-size: 26.4rpx; }
+
+/* AI 拆解失败页：只给重试 */
+.ai-fail { margin-top: 30.8rpx; padding: 35.2rpx; }
+.ai-fail .af-t { font-size: 35.2rpx; font-weight: 800; color: var(--ink); margin-bottom: 15.4rpx; }
+.ai-fail .af-d { font-size: 27.5rpx; line-height: 1.7; color: var(--ink-dim); }
+.ai-fail .af-s { margin-top: 17.6rpx; font-size: 24.2rpx; line-height: 1.6; color: var(--ink-faint); }

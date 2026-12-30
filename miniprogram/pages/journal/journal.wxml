@@ -1,0 +1,150 @@
+<view class="view">
+  <block wx:if="{{found}}">
+    <view class="jr-root">
+      <view class="navbar" style="margin-top:{{statusBar}}px;padding-right:{{navRight}}px">
+        <view class="back" data-act="back" bindtap="onNavBack"><image class="back-ic" src="/assets/icons/back.png" /></view>
+        <view class="nt">手账 · {{cycleName}}</view>
+      </view>
+      <view class="jr-more-row"><text class="jr-more" data-act="jmenu" bindtap="openMenu">···</text></view>
+      <view wx:if="{{hint}}" class="jr-hint">{{hint}}</view>
+      <view class="jr-stage">
+        <view class="jp-book {{pageType === 'cover' ? 'is-cover' : ''}}" id="jpBook" bindtouchstart="onBookStart" bindtouchend="onBookEnd">
+          <block wx:if="{{pageType === 'cover'}}">
+            <view class="jp-cover" id="jpPage" style="zoom:{{pageZoom}}">
+              <view class="jp-coil"><view wx:for="{{coil}}" wx:key="*this" class="h5-i"></view></view>
+              <view class="jp-polaroid">
+                <view class="h5-i jp-ptape l"></view>
+                <view class="h5-i jp-ptape r"></view>
+                <view class="jp-polaroid-img has" id="tourJcover" data-jcover bindtap="onCoverTap"><image class="h5-img" src="{{coverImg}}" mode="aspectFill" /></view>
+                <view class="jp-polaroid-cap"><text class="h5-b">{{coverName}}</text><text class="h5-small">{{coverStart}}</text></view>
+              </view>
+              <view class="jp-cover-foot"><text class="h5-span jp-tag">手账</text></view>
+            </view>
+          </block>
+          <block wx:elif="{{pageType === 'pre'}}">
+            <view class="jp-pre" id="jpPage" style="zoom:{{pageZoom}}">
+              <view class="h5-i jp-tape"></view>
+              <view class="jp-stamp">序</view>
+              <view class="jp-params">
+                <view wx:for="{{preParams}}" wx:key="label" class="h5-div"><text class="h5-span">{{item.label}}</text><text class="h5-b">{{item.value}}</text></view>
+              </view>
+              <view class="jp-say"><text class="h5-span">这一轮</text><text class="h5-b">{{preGoal}}</text></view>
+              <view class="jp-track">
+                <text class="h5-span jp-lb">{{preTrackLabel}}</text>
+                <view wx:if="{{trackCells.length}}" class="tk-grid">
+                  <view wx:for="{{trackCells}}" wx:key="i" class="h5-i tkc {{item.cls}}"></view>
+                </view>
+              </view>
+              <view class="jp-sign">— 阿拆 装订</view>
+              <view class="jp-pno">2</view>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="jp-day" id="jpPage" style="zoom:{{pageZoom}}">
+              <view class="h5-i jp-tape"></view>
+              <view class="jp-day-h"><text class="h5-b">{{day.dateLabel}}</text><text class="h5-span">{{day.weekLabel}}</text><text class="h5-em">第 {{day.dayIdx}} 天</text></view>
+              <view wx:if="{{day.allDone}}" class="h5-i jp-done-stamp">今日清空</view>
+              <view class="jp-note">
+                <text class="h5-span jp-lb">手记<text wx:if="{{day.editable}}" id="tourJnote" class="h5-i" data-jnote="{{day.key}}" data-key="{{day.key}}" bindtap="openNote">写一句</text></text>
+                <view class="jp-note-t {{day.hasNote ? '' : 'empty'}}">{{day.note || '这天还没写手记。'}}</view>
+              </view>
+              <view class="jp-tasks">
+                <text class="h5-span jp-lb">完成的任务项</text>
+                <block wx:if="{{day.tasks.length}}">
+                  <view wx:for="{{day.tasks}}" wx:key="id" class="jp-task"><view class="h5-i ck2 done"></view><text class="h5-span">{{item.title}}</text><text class="h5-em">{{item.minutes}}min</text></view>
+                </block>
+                <view wx:else class="jp-task empty">这天没有勾选记录</view>
+              </view>
+              <view wx:if="{{day.badges.length}}" class="jp-badges">
+                <text class="h5-span jp-lb">今天的章</text>
+                <view wx:for="{{day.badges}}" wx:key="name" class="jp-badge"><image class="badge-img" src="{{item.src}}" /></view>
+              </view>
+              <view wx:if="{{day.stickers.length}}" class="jp-stk-layer">
+                <view wx:for="{{day.stickers}}" wx:key="i" class="h5-i jp-stk {{item.ro ? 'ro' : ''}} {{draggingSticker === item.i ? 'drag' : ''}}" data-stk-i="{{item.i}}" data-stk-day="{{day.key}}" style="left:{{item.x}}%;top:{{item.y}}%;--r:{{item.r}}deg" catchtouchstart="onStkStart" catchtouchmove="onStkMove" catchtouchend="onStkEnd" catchtouchcancel="onStkEnd">{{item.e}}</view>
+              </view>
+            </view>
+          </block>
+        </view>
+        <view class="jr-foot">
+          <text class="h5-span {{canPrev ? '' : 'off'}}" data-jflip="-1" bindtap="onPrev">‹</text>
+          <view class="jr-slider" id="jrSlider" bindtouchstart="onSliderStart" catchtouchmove="onSliderMove" bindtouchend="onSliderEnd" bindtouchcancel="onSliderEnd">
+            <view class="jr-fill" style="width:{{sliderPct}}%"></view>
+            <view class="jr-knob" style="left:{{sliderPct}}%"></view>
+            <text class="jr-tip {{sliderTipOn ? 'on' : ''}}" style="left:{{sliderPct}}%">{{sliderTipText}}</text>
+          </view>
+          <text class="h5-span {{canNext ? '' : 'off'}}" data-jflip="1" bindtap="onNext">›</text>
+        </view>
+        <view class="jr-pnum" id="jrPnum">{{pagerText}}</view>
+        <view class="jr-acts">
+          <block wx:if="{{status === 'active'}}">
+            <view class="h5-btn" data-act="pause" bindtap="onPause">暂停计划</view>
+            <view class="h5-btn" data-act="stop" bindtap="onStop">终止计划</view>
+          </block>
+          <block wx:elif="{{status === 'waiting'}}">
+            <view class="h5-btn" data-act="resume" bindtap="onResume">{{paused ? '继续这个计划' : '开启这个计划'}}</view>
+          </block>
+          <block wx:else>
+            <view class="h5-btn" data-act="renew" bindtap="onRenew">续订计划</view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="scroll"><view class="h5-p empty-txt">还没有手账。</view></view>
+  </block>
+
+  <view wx:if="{{menuOpen}}" class="jm-wrap">
+    <view class="jm-mask" bindtap="closeMenu"></view>
+    <view class="jm-card" style="top:{{menuTop}}px;right:{{menuRight}}px" catchtap="noop">
+      <view class="jm-i" data-jm="report" bindtap="onMenuReport">周期报告</view>
+      <view class="jm-i danger" data-jm="del" bindtap="onMenuDelete">删除手账</view>
+    </view>
+  </view>
+
+  <view wx:if="{{noteOpen}}" class="overlay bottom on" bindtap="closeNote" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">{{noteIsToday ? '今日手记' : noteDateLabel + ' 的手记'}}<text class="h5-small">随时可写 · 不用等打卡做完</text></view>
+      <textarea class="sh-note2" maxlength="80" placeholder="今天学到了什么？一句话就够…（80 字内）" value="{{noteText}}" bindinput="onNoteInput" auto-height></textarea>
+      <view class="h5-btn btn-full" style="width:100%;margin-top:28rpx" bindtap="saveNote">保存手记</view>
+    </view>
+  </view>
+
+  <view wx:if="{{reportOpen}}" class="overlay on" bindtap="closeReport" catchtouchmove="noop">
+    <view class="modal" style="max-height:78vh;overflow:auto" catchtap="noop">
+      <text class="h5-b" style="display:block">{{reportTitle}}</text>
+      <view class="h5-p" style="margin:8rpx 0 20rpx">{{reportSub}}</view>
+      <view class="rep-kpi">
+        <view wx:for="{{reportKpi}}" wx:key="l" class="h5-div"><text class="h5-b">{{item.v}}</text><text class="h5-small">{{item.l}}</text></view>
+      </view>
+      <view class="rep-block">
+        <text class="h5-b" style="display:block">各知识点完成情况</text>
+        <view wx:for="{{reportTopics}}" wx:key="name" class="rep-topic">
+          <view class="rep-row"><text class="h5-span">{{item.name}}</text><text class="h5-b">{{item.count}}</text></view>
+          <view class="h5-i rep-bar"><view class="rep-bar-fill" style="width:{{item.pct}}%"></view></view>
+        </view>
+      </view>
+      <view wx:for="{{reportBlocks}}" wx:key="title" class="rep-block">
+        <text class="h5-b" style="display:block">{{item.title}}</text>
+        <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="label" class="rep-row"><text class="h5-span">{{row.label}}</text><text class="h5-b">{{row.value}}</text></view>
+      </view>
+      <view wx:if="{{reportWeakN}}" class="h5-p fnote2" style="margin-top:20rpx">还有 {{reportWeakN}} 项没做，可以续订把它们排进下一个周期。</view>
+      <view wx:if="{{reportCanDelete}}" class="h5-btn btn-ghost" bindtap="onDeleteFromReport" style="width:100%;margin-top:28rpx">删除这本书</view>
+    </view>
+  </view>
+
+  <view wx:if="{{confirmOpen}}" class="overlay on" bindtap="closeConfirm" catchtouchmove="noop">
+    <view class="modal" catchtap="noop">
+      <text class="h5-b">{{confirmTitle}}</text>
+      <view class="h5-p">{{confirmText}}</view>
+      <view class="mrow">
+        <view class="h5-btn mb ghost" bindtap="closeConfirm">{{confirmCancel}}</view>
+        <view class="h5-btn mb" bindtap="confirmOk">{{confirmOkText}}</view>
+      </view>
+    </view>
+  </view>
+<badge-toast id="badgeToast" />
+  <tour-guide id="tourGuide" bind:advance="onTourAdvance" bind:skip="onTourSkip" />
+  <page-loading show="{{pageLoading}}" />
+</view>

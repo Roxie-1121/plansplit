@@ -1,0 +1,12 @@
+@import "../../styles/proto.wxss";
+
+/* H5 内联 SVG → PNG 的等效尺寸 */
+.step-row .step-ck .chk-ic { width: 24rpx; height: 24rpx; display: block; }
+/* H5 button.btn-full.split-big[disabled] 的等效禁用手感 */
+.split-big.off { opacity: .5; box-shadow: none; pointer-events: none; }
+/* H5 的 button.pick 采用 inline-block + 浏览器居中；换成 view 后需要显式居中 */
+.pep .pick { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+
+
+/* 任务详情：自定义顶部栏（返回 + 居中「任务详情」），沿用主题渐变、不留系统白条；不显示右侧副标题 */
+.navbar .back .back-ic { width: 34rpx; height: 34rpx; display: block; }

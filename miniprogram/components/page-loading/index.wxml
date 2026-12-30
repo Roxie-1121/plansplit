@@ -1,0 +1,4 @@
+<view wx:if="{{show}}" class="pl-mask" catchtouchmove="noop">
+  <view class="pl-spinner"></view>
+  <text class="pl-text">加载中…</text>
+</view>

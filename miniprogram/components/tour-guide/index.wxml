@@ -1,0 +1,12 @@
+<view wx:if="{{visible}}" class="coach" catchtouchmove="noop" bindtap="onTap">
+  <view class="cring" style="left:{{ring.left}}px;top:{{ring.top}}px;width:{{ring.width}}px;height:{{ring.height}}px;"></view>
+  <view class="cbub {{bubbleTop ? 'top' : ''}}" catchtap="onTap">
+    <view class="cava"><image class="cava-img" src="/assets/ava/ava-main.jpg" mode="aspectFill" /></view>
+    <view class="cmain">
+      <view class="ctitle">{{title}}</view>
+      <view class="ctext">{{text}}</view>
+      <view class="chint">{{hint}}</view>
+    </view>
+    <text class="cskip" catchtap="onSkip">跳过</text>
+  </view>
+</view>

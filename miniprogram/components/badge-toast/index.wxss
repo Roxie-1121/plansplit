@@ -1,0 +1,10 @@
+/* 徽章获得顶部通知条（H5 #badgeToast/.bget 的小程序适配）：所有页面统一从状态栏下沿开始 */
+.badge-toast { position: fixed; left: 0; right: 0; z-index: 900; display: flex; justify-content: center; padding: 0 30.8rpx; pointer-events: none; }
+.bget { width: 100%; display: flex; align-items: center; gap: 24.2rpx; pointer-events: auto; background: rgba(255,253,247,.98); border: 2rpx solid rgba(27,29,33,.08); border-radius: 32rpx; box-shadow: 0 28rpx 60rpx rgba(27,29,33,.22); padding: 24.2rpx 26.4rpx; transform: translateY(-180%); opacity: 0; transition: transform .34s cubic-bezier(.22,.9,.3,1.2), opacity .22s ease; }
+.bget.on { transform: translateY(0); opacity: 1; }
+.bget-stamp { width: 76rpx; height: 76rpx; flex: none; display: flex; align-items: center; justify-content: center; }
+.bget-stamp .badge-img { width: 100%; height: 100%; display: block; }
+.bget-stamp .stamp-txt { font-size: 24.2rpx; font-weight: 700; color: #FFF6EA; background: linear-gradient(150deg,#EFA96F,#E8965A 60%,#CE7A38); width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.bget-txt { min-width: 0; }
+.bget-title { display: block; font-size: 27.5rpx; font-weight: 700; color: #1B1D21; }
+.bget-desc { display: block; margin-top: 6.6rpx; font-size: 23.1rpx; line-height: 1.45; color: #8B7E6E; }

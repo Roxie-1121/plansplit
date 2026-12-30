@@ -1,0 +1,7 @@
+{
+  "name": "h5api",
+  "version": "1.0.0",
+  "description": "拆个计划 H5 演示版 AI 代理（CloudBase HTTP 函数）",
+  "main": "index.js",
+  "private": true
+}

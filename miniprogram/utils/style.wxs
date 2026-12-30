@@ -1,0 +1,4 @@
+var pctW = function (n) { return 'width:' + n + '%;'; };
+var pctL = function (n) { return 'left:' + n + '%;'; };
+var weightBar = function (n, c) { return 'width:' + n + '%;background:' + c + ';'; };
+module.exports = { pctW: pctW, pctL: pctL, weightBar: weightBar };

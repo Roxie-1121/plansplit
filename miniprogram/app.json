@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/checkin/checkin",
+    "pages/progress/progress",
+    "pages/ledger/ledger",
+    "pages/chat/chat",
+    "pages/wizard/wizard",
+    "pages/journal/journal",
+    "pages/focus/focus",
+    "pages/target-map/target-map",
+    "pages/task/task",
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "拆个计划",
+    "navigationBarBackgroundColor": "#F9F4EB",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F1E7",
+    "backgroundTextStyle": "dark"
+  },
+  "usingComponents": {
+    "tabbar-h5": "/components/tabbar-h5/index",
+    "focus-sheet": "/components/focus-sheet/index",
+    "badge-toast": "/components/badge-toast/index",
+    "tour-guide": "/components/tour-guide/index",
+    "page-loading": "/components/page-loading/index"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

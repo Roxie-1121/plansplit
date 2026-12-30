@@ -1,0 +1,15 @@
+@import "../../styles/proto.wxss";
+
+/* H5 内联 SVG → PNG 的等效尺寸 */
+.badges .stamp .badge-img { width: 100%; height: 100%; display: block; }
+.trash-pill .trash-ic { width: 34rpx; height: 34rpx; display: block; }
+
+
+/* 回收站改为与打卡旁同款的小卡片：居中垃圾桶图标，无文字；有数量时右上角显示数字角标 */
+.topacts .trash-ic .ico { width: 34rpx; height: 34rpx; display: block; }
+
+/* 技能等级徽章副标题：仅这一处单独缩小 */
+.badges .bw .h5-small.skill-sub { font-size: 23.1rpx; }
+
+/* 书架顶部与打卡/进度保持一致的整体下移 */
+.topbar { margin-top: 19rpx; /* ledger-top-shift */ }

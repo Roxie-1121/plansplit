@@ -1,0 +1,4 @@
+.pl-mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22rpx; background: #F9F4EB; color: #9C8B76; }
+.pl-spinner { width: 44rpx; height: 44rpx; border-radius: 50%; border: 4rpx solid rgba(232,150,90,.2); border-top-color: var(--orange); animation: plspin .8s linear infinite; }
+.pl-text { font-size: 26.4rpx; letter-spacing: 1rpx; }
+@keyframes plspin { to { transform: rotate(360deg); } }

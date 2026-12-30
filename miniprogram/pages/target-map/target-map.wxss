@@ -1,0 +1,26 @@
+@import "../../styles/proto.wxss";
+
+.view { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.tm-page { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 24rpx; }
+.navbar .back .back-ic { width: 34rpx; height: 34rpx; display: block; }
+.tm-nav-spacer { width: 76rpx; height: 76rpx; flex: none; }
+.tm-summary { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; margin-top: 10rpx; padding: 8rpx 8rpx 12rpx; flex: none; color: var(--ink); }
+.tm-count { font-size: 26.4rpx; font-weight: 700; color: var(--ink-faint); }
+.tm-legend { display: flex; align-items: center; gap: 20rpx; font-size: 26.4rpx; color: var(--ink-faint); font-weight: 700; }
+.tm-lg { display: flex; align-items: center; gap: 8rpx; }
+.tm-dot { width: 16rpx; height: 16rpx; border-radius: 50%; background: #D3C9B9; border: 2rpx solid rgba(139,110,74,.35); box-sizing: border-box; flex: none; }
+.tm-dot.lit { background: #F08A3A; border-color: #F08A3A; }
+.tm-heads { position: relative; height: 48rpx; margin: 10rpx auto 0; flex: none; }
+.tm-headcol { position: absolute; top: 0; height: 48rpx; line-height: 48rpx; text-align: center; color: var(--ink); font-weight: 700; font-size: 26.4rpx; }
+.tm-scroll { flex: 1; min-height: 0; height: 0; }
+.tm-canvas { position: relative; margin: 8rpx auto 48rpx; }
+.tm-seg { position: absolute; z-index: 1; height: 2rpx; border-radius: 2rpx; transform-origin: 0 50%; background: rgba(157,129,96,.28); }
+.tm-seg.lit { background: rgba(240,138,58,.72); }
+.tm-node { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: 10rpx 8rpx 8rpx; color: #93826B; background: transparent; box-shadow: inset 0 -2rpx 0 rgba(157,129,96,.22); }
+.tm-node-label { display: block; width: 100%; font-size: 22rpx; line-height: 1.35; font-weight: 600; color: inherit; white-space: normal; word-break: break-all; }
+.tm-node.tm-t1 .tm-node-label { font-size: 23rpx; font-weight: 700; }
+.tm-node.tm-t2 .tm-node-label { font-size: 23rpx; font-weight: 800; }
+.tm-node.lit { color: #F08A3A; box-shadow: inset 0 -3rpx 0 #F08A3A; }
+.tm-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12rpx; padding: 80rpx 40rpx; color: var(--ink-faint); }
+
+.tm-count-num { color: #E26733; font-family: var(--font-num); font-weight: 800; }

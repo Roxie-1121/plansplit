@@ -1,0 +1,36 @@
+@import "../../styles/proto.wxss";
+
+/* H5 内联 SVG 图标的等效 PNG（尺寸/显隐对齐原型） */
+.task .chk .chk-ic { width: 24rpx; height: 24rpx; display: block; opacity: 0; transform: scale(.5); transition: all .18s ease; }
+.task.done .chk .chk-ic { opacity: 1; transform: scale(1); }
+.topacts .trash-ic .ico { width: 34rpx; height: 34rpx; display: block; }
+
+
+/* 4. 休息日空状态：一杯热茶意象 + 今日无任务 */
+.rest-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 560rpx; padding: 22rpx 0 88rpx; }
+.rest-ill { position: relative; width: 214rpx; height: 178rpx; margin-bottom: 33rpx; }
+.rest-cup { position: absolute; left: 46rpx; top: 84rpx; width: 104rpx; height: 70rpx; border-radius: 14rpx 14rpx 44rpx 44rpx; border: 4rpx solid #D7A476; background: linear-gradient(180deg, #FFFDF8, #F7EADA); box-shadow: inset 0 8rpx 0 rgba(232,150,90,.08); box-sizing: border-box; }
+.rest-cup::before { content: ""; position: absolute; left: 10rpx; right: 10rpx; top: -8rpx; height: 14rpx; border-radius: 50%; background: #E7B78E; opacity: .72; }
+.rest-handle { position: absolute; left: 140rpx; top: 98rpx; width: 40rpx; height: 38rpx; border: 4rpx solid #D7A476; border-left: none; border-radius: 0 50% 50% 0; box-sizing: border-box; }
+.rest-saucer { position: absolute; left: 30rpx; top: 154rpx; width: 140rpx; height: 14rpx; border-radius: 50%; background: #E9D5BD; box-shadow: 0 6rpx 12rpx rgba(160,120,80,.12); }
+.rest-steam { position: absolute; width: 12rpx; height: 46rpx; border-left: 4rpx solid rgba(201,123,61,.38); border-radius: 50%; }
+.rest-steam.s1 { left: 74rpx; top: 22rpx; transform: rotate(8deg); animation: restSteam 2.8s ease-in-out infinite alternate; }
+.rest-steam.s2 { left: 102rpx; top: 8rpx; height: 58rpx; transform: rotate(-10deg); animation: restSteam 2.8s .5s ease-in-out infinite alternate; }
+.rest-leaf { position: absolute; left: 132rpx; top: 50rpx; width: 34rpx; height: 18rpx; border-radius: 0 100% 0 100%; background: #AFC2A8; transform: rotate(-28deg); }
+.rest-leaf::after { content: ""; position: absolute; left: -10rpx; top: 10rpx; width: 20rpx; height: 3rpx; border-radius: 2rpx; background: #8FA68A; transform: rotate(28deg); }
+.rest-t { font-size: 30.8rpx; color: var(--ink-faint); letter-spacing: 3rpx; }
+@keyframes restSteam { from { opacity: .45; margin-top: 2.2rpx; } to { opacity: .85; margin-top: -2.2rpx; } }
+
+/* D 版学习单元：步骤类型标签（作为属性，不进标题） */
+.kind-tag { display: inline-block; margin-right: 11rpx; padding: 2.2rpx 13.2rpx; border-radius: 999rpx; background: rgba(232,150,90,.12); color: var(--orange-deep); font-size: 22rpx; font-weight: 600; line-height: 1.5; }
+
+/* 任务副标题：类型标签不换行，后面的栈/知识点名自动省略 */
+.kind-tag { white-space: nowrap; flex: none; }
+.task .tsub .kp { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task .tsub .kind-tag, .task .tsub .defer-tag, .task .tsub .st-tag { flex: none; white-space: nowrap; }
+
+/* 今日贴纸标题旁“换一批” */
+.sh-lb-link { margin-left: 11rpx; color: #4E7FB5; font-weight: 600; }
+
+/* 顶部整体下移：约 1/3 大标题字高 */
+.topbar { margin-top: 19rpx; /* topbar-shift */ }

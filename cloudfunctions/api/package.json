@@ -1,0 +1,11 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "拆个计划小程序统一后端入口：静默登录 / 云端状态 / AI 对话 / 命名",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "4.0.3",
+    "@cloudbase/node-sdk": "3.19.1",
+    "sax": "1.4.1"
+  }
+}

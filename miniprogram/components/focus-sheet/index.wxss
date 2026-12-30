@@ -1,0 +1,5 @@
+@import "../../styles/proto.wxss";
+.fl-ck .chk-ic, .fw-ck .chk-ic { width: 22rpx; height: 22rpx; display: block; }
+.fw-ck { width: 30rpx; height: 30rpx; border-radius: 8rpx; border: 2rpx solid rgba(27,29,33,.2); display: flex; align-items: center; justify-content: center; background: #FFF; }
+.fw-ck.on { background: var(--orange); border-color: var(--orange); }
+.btn-full.off { opacity: .5; box-shadow: none; pointer-events: none; }

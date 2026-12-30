@@ -1,0 +1,21 @@
+<view class="tabbar">
+  <view class="t {{current === 'checkin' ? 'on' : ''}}" data-key="checkin" bindtap="go">
+    <image class="t-ic" src="{{current === 'checkin' ? '/assets/icons/tabCheck-on.png' : '/assets/icons/tabCheck-off.png'}}" />
+    <text>打卡</text>
+  </view>
+  <view class="t {{current === 'progress' ? 'on' : ''}}" data-key="progress" bindtap="go">
+    <image class="t-ic" src="{{current === 'progress' ? '/assets/icons/tabProg-on.png' : '/assets/icons/tabProg-off.png'}}" />
+    <text>进度</text>
+  </view>
+  <view class="az {{current === 'chat' ? 'on' : ''}}" data-key="chat" bindtap="go">
+    <view class="azava"><image class="h5-img" src="/assets/ava/ava-main.jpg" mode="aspectFill" /></view>
+  </view>
+  <view class="t {{current === 'ledger' ? 'on' : ''}}" data-key="ledger" bindtap="go">
+    <image class="t-ic" src="{{current === 'ledger' ? '/assets/icons/tabBook-on.png' : '/assets/icons/tabBook-off.png'}}" />
+    <text>书架</text>
+  </view>
+  <view class="t {{current === 'wizard' ? 'on' : ''}}" data-key="wizard" bindtap="go">
+    <image class="t-ic" src="{{current === 'wizard' ? '/assets/icons/tabNew-on.png' : '/assets/icons/tabNew-off.png'}}" />
+    <text>新建</text>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+@import "../../styles/proto.wxss";
+.tabbar .t { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 96rpx; padding: 8.8rpx 0 11rpx; }
+.tabbar .t .t-ic { display: block; width: 50rpx; height: 50rpx; margin: 0 auto 2.2rpx; }
+.tabbar .az .azava .h5-img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* 底栏内容上下居中：五个入口同高（104rpx）、容器上下内边距对称；不再沿用 H5 的 flex-end + 上 18rpx/下 8rpx 造成整体偏低 */
+.tabbar { align-items: center; padding: 13.2rpx 30.8rpx; }
+.tabbar .t { min-height: 104rpx; padding: 0; }
+.tabbar .az { align-items: center; margin-bottom: 0; }

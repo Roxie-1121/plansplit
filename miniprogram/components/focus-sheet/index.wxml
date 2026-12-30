@@ -1,0 +1,37 @@
+<view>
+  <view wx:if="{{open}}" class="overlay bottom on" bindtap="onClose" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">开始专注<text class="h5-small">一项做完，歇一会儿，再做下一项</text></view>
+      <view class="sh-lb">这次做哪几项（按顺序来）</view>
+      <view class="flist">
+        <view wx:for="{{tasks}}" wx:key="id" class="fli {{item.on ? 'on' : ''}}" data-t="{{item.id}}" data-id="{{item.id}}" bindtap="onTask">
+          <view class="fl-ck"><image wx:if="{{item.on}}" class="chk-ic" src="/assets/icons/check.png" /></view>
+          <view class="fl-t"><text class="h5-b">{{item.title}}</text><text class="h5-small">{{item.stack}} · {{item.minutes}} 分钟</text></view>
+        </view>
+      </view>
+      <view class="sh-lb">每项之间休息</view>
+      <view class="chips-line">
+        <text wx:for="{{breakOptions}}" wx:key="m" class="h5-span {{item.on ? 'on' : ''}}" data-b="{{item.m}}" data-m="{{item.m}}" bindtap="onBreak">{{item.m}} 分钟</text>
+      </view>
+      <view class="fsum">{{totalText}}</view>
+      <view class="h5-btn btn-full {{pickedCount ? '' : 'off'}}" style="width:100%;margin-top: 26.4rpx;margin-bottom: 13.2rpx" bindtap="onBegin">开始专注</view>
+    </view>
+  </view>
+
+  <view wx:if="{{summaryOpen}}" class="overlay on" bindtap="onSummaryDone" catchtouchmove="noop">
+    <view class="modal" catchtap="noop">
+      <text class="h5-b" style="display:block">这一场专注收工了</text>
+      <view class="fsum-grid">
+        <view class="h5-div"><text class="h5-b">{{sumMins}}</text><text class="h5-small">专注分钟</text></view>
+        <view class="h5-div"><text class="h5-b">{{sumDone}}</text><text class="h5-small">完成项</text></view>
+        <view class="h5-div"><text class="h5-b">{{sumSeg}}</text><text class="h5-small">专注段数</text></view>
+      </view>
+      <view class="fwrite" bindtap="onToggleWrite">
+        <view class="h5-i fw-ck {{writeNote ? 'on' : ''}}"><image wx:if="{{writeNote}}" class="chk-ic" src="/assets/icons/check.png" /></view>
+        <text class="h5-span">顺手写进今天的手记</text>
+      </view>
+      <view class="mrow"><view class="h5-btn mb" bindtap="onAgain">再来一场</view></view>
+    </view>
+  </view>
+</view>

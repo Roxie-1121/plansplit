@@ -1,0 +1,252 @@
+/* ==========================================================================
+   与当前小程序视觉同步的精确补丁（不参与 build.mjs 的全局 1.1 缩放）
+   rpx 按 750rpx = 375px 折算为 px（÷2）；去掉 mock 状态栏/胶囊后保留顶栏排版。
+   ========================================================================== */
+
+/* ---------- 顶栏：与小程序当前 topbar 结构一致 ---------- */
+.topbar {
+  display: block;
+  position: relative;
+  align-items: flex-start;
+  padding: 8.8px 4.4px 0;
+  margin-top: 9.5px;
+  margin-bottom: -6.6px;
+}
+.topbar .topbar-texts {
+  display: block;
+  width: 100%;
+  transform: scale(0.9);
+  transform-origin: left top;
+}
+.topbar .h1 {
+  font-size: 39.6px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  margin-top: -2.2px;
+  min-width: 0;
+}
+.topbar .topbar-sub {
+  display: block;
+  width: 100%;
+  margin-top: 8.8px;
+  font-size: 13.2px;
+  font-weight: 400;
+  color: var(--ink-dim);
+  letter-spacing: 0.4px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+.topbar .h1 small { white-space: nowrap; } /* 旧式小字兜底 */
+.topbar .topacts {
+  position: absolute;
+  top: 8px;
+  right: 4.4px;
+  display: flex;
+  align-items: center;
+  gap: 8.8px;
+  flex: none;
+}
+.topbar .topacts.tri { gap: 7.7px; }
+.topbar .trash-ic { position: relative; }
+.topbar .trash-ic .n {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4.4px;
+  border-radius: 9px;
+  background: var(--orange);
+  border: 1.5px solid #FFF;
+  color: #FFF9F2;
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+.topbar.topbar-plan { padding-bottom: 0; }
+
+/* ---------- 打卡：休息日热茶空状态 + 单元类型标签 ---------- */
+.rest-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 11px 0 44px;
+}
+.rest-ill { position: relative; width: 107px; height: 89px; margin-bottom: 16.5px; }
+.rest-cup { position: absolute; left: 23px; top: 42px; width: 52px; height: 35px; border-radius: 7px 7px 22px 22px; border: 2px solid #D7A476; background: linear-gradient(180deg, #FFFDF8, #F7EADA); box-shadow: inset 0 4px 0 rgba(232,150,90,.08); box-sizing: border-box; }
+.rest-cup::before { content: ""; position: absolute; left: 5px; right: 5px; top: -4px; height: 7px; border-radius: 50%; background: #E7B78E; opacity: .72; }
+.rest-handle { position: absolute; left: 70px; top: 49px; width: 20px; height: 19px; border: 2px solid #D7A476; border-left: none; border-radius: 0 50% 50% 0; box-sizing: border-box; }
+.rest-saucer { position: absolute; left: 15px; top: 77px; width: 70px; height: 7px; border-radius: 50%; background: #E9D5BD; box-shadow: 0 3px 6px rgba(160,120,80,.12); }
+.rest-steam { position: absolute; width: 6px; height: 23px; border-left: 2px solid rgba(201,123,61,.38); border-radius: 50%; }
+.rest-steam.s1 { left: 37px; top: 11px; transform: rotate(8deg); animation: restSteam 2.8s ease-in-out infinite alternate; }
+.rest-steam.s2 { left: 51px; top: 4px; height: 29px; transform: rotate(-10deg); animation: restSteam 2.8s .5s ease-in-out infinite alternate; }
+.rest-leaf { position: absolute; left: 66px; top: 25px; width: 17px; height: 9px; border-radius: 0 100% 0 100%; background: #AFC2A8; transform: rotate(-28deg); }
+.rest-leaf::after { content: ""; position: absolute; left: -5px; top: 5px; width: 10px; height: 1.5px; border-radius: 1px; background: #8FA68A; transform: rotate(28deg); }
+.rest-t { font-size: 15.4px; color: var(--ink-faint); letter-spacing: 1.5px; }
+@keyframes restSteam { from { opacity: .45; margin-top: 1.1px; } to { opacity: .85; margin-top: -1.1px; } }
+.kind-tag {
+  display: inline-block;
+  white-space: nowrap;
+  flex: none;
+  margin-right: 5.5px;
+  padding: 1.1px 6.6px;
+  border-radius: 999px;
+  background: rgba(232,150,90,.12);
+  color: var(--orange-deep);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.task .tsub .kp { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task .tsub .kind-tag, .task .tsub .defer-tag, .task .tsub .st-tag { flex: none; white-space: nowrap; }
+
+/* ---------- 进度页：与小程序当前分段曲线 / 总时长 / 时间参照一致 ---------- */
+.seg-dim { margin: 13.2px 2.2px; }
+.topbar.topbar-plan { padding-bottom: 0; }
+.plantabs { margin-bottom: 0; }
+.kpi-hero.card { margin-top: 0; }
+.kpi-two.km-grid { grid-template-columns: repeat(6, 1fr); }
+.kpi-two.km-grid .km-chart { grid-column: span 4; min-width: 0; }
+.kpi-two.km-grid .km-entry { grid-column: span 2; min-width: 0; }
+.kpi-two.km-grid .km-total, .kpi-two.km-grid .km-ref { grid-column: span 3; }
+.kpi-two.km-grid .kt { color: var(--ink); font-size: 13.2px; font-weight: 800; letter-spacing: 0.5px; }
+.km-chart .km-chart-head { display: flex; align-items: baseline; gap: 4.4px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.km-chart .km-chart-head .kt { flex: none; }
+.km-chart .km-chart-dot { flex: none; color: var(--ink-faint); font-size: 9.9px; line-height: 1; }
+.km-chart .km-chart-sub { margin-top: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.9px; color: var(--ink-faint); font-weight: 400; }
+.km-num { font-family: var(--font-num); color: var(--ink-dim); font-weight: 700; }
+.km-chart .km-chart-legend { display: flex; align-items: center; gap: 11px; margin-top: 4.4px; font-size: 9.9px; color: var(--ink-faint); font-weight: 400; }
+.km-lg { display: flex; align-items: center; gap: 4.4px; }
+.km-line-dot { width: 6px; height: 6px; border-radius: 50%; background: #4E7FB5; flex: none; }
+.km-line-dash { width: 12px; height: 0; border-top: 1.5px dashed #C97B3D; opacity: .65; flex: none; }
+.km-chart-plot { position: relative; height: 62px; margin-top: 4.4px; }
+.km-base { position: absolute; left: 4.5px; right: 4.5px; height: 1px; background: rgba(27,29,33,.12); }
+.km-seg { position: absolute; height: 1px; border-radius: 1px; background: #4E7FB5; transform-origin: 0 50%; z-index: 1; }
+.km-seg.plan { background: repeating-linear-gradient(90deg, #C97B3D 0, #C97B3D 4px, transparent 4px, transparent 7px); opacity: .65; }
+.km-chart-dotend { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #4E7FB5; z-index: 2; }
+.km-chart-x { display: flex; justify-content: space-between; margin-top: 2.2px; font-size: 8.8px; color: #9C8B76; line-height: 11px; white-space: nowrap; }
+.km-chart .km-chart-empty { margin-top: 9.9px; font-size: 9.9px; color: var(--ink-faint); font-weight: 400; }
+.km-entry { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; text-align: left; }
+.km-entry .km-ico { width: 60px; height: 49px; margin: auto; display: block; }
+.km-entry-tip { margin-top: 2.2px; font-size: 9.9px; line-height: 1.4; color: var(--ink-faint); font-weight: 400; }
+.km-today-line { position: absolute; width: 1px; margin-left: -0.5px; background: #F08A3A; z-index: 0; pointer-events: none; }
+.km-today-label { position: absolute; transform: translateX(-50%); color: #F08A3A; font-size: 8.8px; line-height: 11px; white-space: nowrap; z-index: 4; pointer-events: none; }
+.kpi-two .km-total .kv, .kpi-two .km-ref .kv { line-height: 1.2; }
+.kpi-two .km-total .kv b, .kpi-two .km-ref .kv .ref-n { line-height: 1.2 !important; }
+.km-total .kv, .km-ref .kv { font-family: var(--font-body); }
+.km-ref .ref-n { font-style: normal; font-family: var(--font-num); font-size: 25.3px; font-weight: 700; color: var(--ink); }
+.km-entry .km-ico svg { display: block; width: 60px; height: 49px; }
+
+/* ---------- 目标地图：顶部统计/列头与当前小程序一致；树主体保持不缩放 ---------- */
+.tm-summary { margin-top: 5px; padding: 4px 4px 6px; }
+.tm-heads { margin-top: 5px; }
+.tm-count, .tm-legend { font-size: 11px; color: var(--ink-faint); }
+.tm-headcol { font-size: 13.2px; }
+.tm-count-num { color: #E26733; }
+.tm-dot { background: #D3C9B9; }
+.tm-dot.lit { background: #F08A3A; border-color: #F08A3A; }
+.tm-node.lit { color: #F08A3A; }
+.tm-link.lit { stroke: rgba(240,138,58,.72); }
+
+
+/* ---------- 书架：技能等级副标题 ---------- */
+.badges .bw .skill-sub { font-size: 11.55px; }
+/* 手账：顶部下移 12rpx，与小程序当前批次一致 */
+.jr-root { padding-top: 6px; }
+
+/* ---------- 新建计划第 3 步：AI 拆解加载动画（与当前小程序 wizard 一致） ---------- */
+.ai-load i { animation: brt 1.6s ease-in-out infinite; }
+@keyframes brt { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.wiz-wait-line { margin-top: 7.7px; text-align: center; font-size: 12.1px; font-weight: 600; color: var(--ink-dim); }
+.wiz-wait-quote { margin-top: 12.1px; text-align: center; font-size: 13.75px; font-weight: 700; color: var(--orange-deep); min-height: 17px; }
+.split-tree { display: block; width: 100%; height: 258px; margin-top: 13.2px; }
+
+
+/* ---------- 顶部多留白：打卡/进度/书架的顶栏再下移半个标题字高 ---------- */
+.topbar { margin-top: 27.32px; }
+
+/* ---------- 长按提示与进度页「休息日可拖动至其他日期」同色 ---------- */
+.mul-hint { color: #C97B3D; }
+
+/* ---------- 参数表单输入框统一高度，日期/天数的下划线对齐（小程序同款修正） ---------- */
+.fv-inp { height: 34px; line-height: 37.4px; padding: 0; box-sizing: border-box; }
+
+/* ---------- 新建计划第 3 步「生成预览」悬浮按钮（小程序 wiz-preview-dock） ---------- */
+.wiz-preview-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(250,248,243,0), rgba(250,248,243,.96) 32%); }
+.wiz-preview-dock .btn-full { width: 100%; margin: 0; }
+
+/* ---------- 计划手账 8 色：颜色与尺寸建本时固定 ---------- */
+.c-plum { background: linear-gradient(180deg,#8C6A9E,#6A4C7C); color:#F4ECF7; }
+.c-teal { background: linear-gradient(180deg,#4E9A9A,#357373); color:#EAF5F4; }
+.c-rose { background: linear-gradient(180deg,#C97C7C,#A75C5C); color:#FBF0EE; }
+.plantabs .ptab2.c-cream { background: rgba(240,231,211,.52); border-color: rgba(184,143,94,.20); }
+.plantabs .ptab2.c-cream .h5-b { color: #5B4A33; }
+.plantabs .ptab2.c-cream .h5-small { color: #9A7F5B; }
+.plantabs .ptab2.c-cream.active { background: linear-gradient(160deg,#FFFDF8,#EADBBE); border-color: rgba(184,143,94,.45); box-shadow: 0 -1px 8px rgba(184,143,94,.22); }
+.plantabs .ptab2.c-cream.active .h5-b { color: var(--ink); }
+.plantabs .ptab2.c-cream.active .h5-small { color: var(--orange-deep); }
+.plantabs .ptab2.c-cream.active::after { background: #EADBBE; }
+.plantabs .ptab2.c-blue { background: rgba(92,140,192,.15); border-color: rgba(62,106,154,.18); }
+.plantabs .ptab2.c-blue .h5-b { color: #3E6A9A; }
+.plantabs .ptab2.c-blue .h5-small { color: rgba(62,106,154,.72); }
+.plantabs .ptab2.c-blue.active { background: linear-gradient(160deg,#5C8CC0,#3E6A9A); border-color: transparent; box-shadow: 0 0 8px rgba(62,106,154,.26); }
+.plantabs .ptab2.c-blue.active .h5-b { color: #F3EEE4; }
+.plantabs .ptab2.c-blue.active .h5-small { color: rgba(243,238,228,.82); }
+.plantabs .ptab2.c-blue.active::after { background: #3E6A9A; }
+.plantabs .ptab2.c-ink { background: rgba(51,54,60,.10); border-color: rgba(27,29,33,.14); }
+.plantabs .ptab2.c-ink .h5-b { color: #33363C; }
+.plantabs .ptab2.c-ink .h5-small { color: rgba(51,54,60,.65); }
+.plantabs .ptab2.c-ink.active { background: linear-gradient(160deg,#33363C,#1B1D21); border-color: transparent; box-shadow: 0 0 8px rgba(27,29,33,.26); }
+.plantabs .ptab2.c-ink.active .h5-b { color: #EFE9DE; }
+.plantabs .ptab2.c-ink.active .h5-small { color: rgba(239,233,222,.75); }
+.plantabs .ptab2.c-ink.active::after { background: #1B1D21; }
+.plantabs .ptab2.c-sage { background: rgba(97,140,111,.16); border-color: rgba(78,110,89,.20); }
+.plantabs .ptab2.c-sage .h5-b { color: #4F705B; }
+.plantabs .ptab2.c-sage .h5-small { color: rgba(79,112,91,.72); }
+.plantabs .ptab2.c-sage.active { background: linear-gradient(160deg,#83AC8F,#618C6F); border-color: transparent; box-shadow: 0 0 8px rgba(78,110,89,.26); }
+.plantabs .ptab2.c-sage.active .h5-b { color: #F0F5EF; }
+.plantabs .ptab2.c-sage.active .h5-small { color: rgba(240,245,239,.82); }
+.plantabs .ptab2.c-sage.active::after { background: #618C6F; }
+.plantabs .ptab2.c-orange { background: rgba(242,162,108,.18); border-color: rgba(219,127,62,.22); }
+.plantabs .ptab2.c-orange .h5-b { color: #B3652D; }
+.plantabs .ptab2.c-orange .h5-small { color: rgba(179,101,45,.72); }
+.plantabs .ptab2.c-orange.active { background: linear-gradient(160deg,#F2A26C,#DB7F3E); border-color: transparent; box-shadow: 0 0 8px rgba(219,127,62,.26); }
+.plantabs .ptab2.c-orange.active .h5-b { color: #FFF6EA; }
+.plantabs .ptab2.c-orange.active .h5-small { color: rgba(255,246,234,.82); }
+.plantabs .ptab2.c-orange.active::after { background: #DB7F3E; }
+.plantabs .ptab2.c-plum { background: rgba(140,106,158,.16); border-color: rgba(106,76,124,.20); }
+.plantabs .ptab2.c-plum .h5-b { color: #6A4C7C; }
+.plantabs .ptab2.c-plum .h5-small { color: rgba(106,76,124,.72); }
+.plantabs .ptab2.c-plum.active { background: linear-gradient(160deg,#8C6A9E,#6A4C7C); border-color: transparent; box-shadow: 0 0 8px rgba(106,76,124,.26); }
+.plantabs .ptab2.c-plum.active .h5-b { color: #F4ECF7; }
+.plantabs .ptab2.c-plum.active .h5-small { color: rgba(244,236,247,.82); }
+.plantabs .ptab2.c-plum.active::after { background: #6A4C7C; }
+.plantabs .ptab2.c-teal { background: rgba(78,154,154,.15); border-color: rgba(53,115,115,.20); }
+.plantabs .ptab2.c-teal .h5-b { color: #357373; }
+.plantabs .ptab2.c-teal .h5-small { color: rgba(53,115,115,.72); }
+.plantabs .ptab2.c-teal.active { background: linear-gradient(160deg,#4E9A9A,#357373); border-color: transparent; box-shadow: 0 0 8px rgba(53,115,115,.26); }
+.plantabs .ptab2.c-teal.active .h5-b { color: #EAF5F4; }
+.plantabs .ptab2.c-teal.active .h5-small { color: rgba(234,245,244,.82); }
+.plantabs .ptab2.c-teal.active::after { background: #357373; }
+.plantabs .ptab2.c-rose { background: rgba(201,124,124,.15); border-color: rgba(167,92,92,.20); }
+.plantabs .ptab2.c-rose .h5-b { color: #A75C5C; }
+.plantabs .ptab2.c-rose .h5-small { color: rgba(167,92,92,.72); }
+.plantabs .ptab2.c-rose.active { background: linear-gradient(160deg,#C97C7C,#A75C5C); border-color: transparent; box-shadow: 0 0 8px rgba(167,92,92,.26); }
+.plantabs .ptab2.c-rose.active .h5-b { color: #FBF0EE; }
+.plantabs .ptab2.c-rose.active .h5-small { color: rgba(251,240,238,.82); }
+.plantabs .ptab2.c-rose.active::after { background: #A75C5C; }
+
+/* ---------- 进度页收集章固定 5 列一行，不再换行 ---------- */
+.badges .row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; align-items: start; gap: 8px 2px; flex-wrap: nowrap; }
+.badges .row > .bw { width: 100%; min-width: 0; }
+
+/* ---------- 书架徽章墙：技能等级 4 个等级都展示，未达等级灰显 ---------- */
+.badges .bw .skill-sub { white-space: normal; line-height: 1.3; text-align: center; }
+
+.badges .bw.off .skill-sub { opacity: .65; }

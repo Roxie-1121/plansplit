@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拆个计划 · 把遥不可及的目标，拆成今天能做的小事</title>
+<meta name="description" content="拆个计划 PlanSplit：一句话目标，AI 拆成知识栈，代码排成每日小任务。打卡、专注、结算、热力图、手账、徽章墙——阿拆陪你把学习走成一条看得见的路。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ============ tokens ============ */
+:root{
+  --cream:#F2EDE6; --paper:#FBF7F0; --card:#FFFFFF;
+  --ink:#3A3126; --brown:#8A7A66; --faint:#B3A691;
+  --orange:#E8956D; --orange-deep:#D97B4F; --orange-soft:#F6DCD0;
+  --blue:#7B93A8; --blue-soft:#DCE5EB; --dark:#241C13; --dark2:#1A140D;
+  --line:#E3D9C9; --serif:'Noto Serif SC','Songti SC','STSong',serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --r-card:20px; --shadow:0 8px 26px rgba(58,49,38,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:var(--sans);cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4,.serif{font-family:var(--serif)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+/* ============ entrance & reveal ============ */
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.rise{opacity:0;animation:riseIn .65s cubic-bezier(.2,0,0,1) forwards}
+.rise-1{animation-delay:.05s}.rise-2{animation-delay:.16s}.rise-3{animation-delay:.27s}.rise-4{animation-delay:.38s}.rise-5{animation-delay:.49s}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,0,0,1),transform .6s cubic-bezier(.2,0,0,1)}
+.rv.on{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float{animation:floaty 4.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){
+  .rise{animation:none;opacity:1;transform:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .float{animation:none}
+}
+
+/* ============ nav ============ */
+.nav{position:sticky;top:0;z-index:60;background:rgba(242,237,230,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1200px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:17px;text-decoration:none;white-space:nowrap}
+.brand img{width:32px;height:32px;border-radius:9px;box-shadow:0 2px 6px rgba(58,49,38,.18)}
+.brand small{font-size:10.5px;color:var(--faint);font-weight:400;letter-spacing:.12em}
+.nav-links{display:flex;gap:18px;margin-left:auto}
+.nav-links a{font-size:13.5px;color:var(--brown);text-decoration:none;padding:3px 2px;white-space:nowrap}
+.nav-links a:hover{color:var(--orange-deep)}
+.nav-cta{margin-left:6px;background:var(--orange);color:#fff;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(217,123,79,.35)}
+@media (max-width:860px){.nav-links a{display:none}.nav-cta{margin-left:auto}}
+
+/* ============ hero ============ */
+.hero{position:relative;overflow:hidden;padding:56px 0 58px}
+.hero .blob{position:absolute;pointer-events:none}
+.blob-1{top:-90px;right:-70px;width:320px;height:320px;background:var(--orange-soft);border-radius:54% 46% 62% 38%/50% 55% 45% 50%}
+.blob-2{top:130px;right:210px;width:130px;height:130px;background:var(--blue-soft);border-radius:38% 62% 44% 56%/55% 40% 60% 45%}
+.dot-q{position:absolute;right:13%;top:60px;width:48px;height:48px;background:var(--dark);border-radius:50% 50% 50% 6px;transform:rotate(8deg)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:12.5px;color:var(--brown)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block}
+.hero h1{font-size:clamp(33px,5vw,60px);font-weight:900;line-height:1.36;margin:18px 0 14px}
+.hero h1 .nw{white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--orange-deep);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;background:rgba(232,149,109,.35);border-radius:99px;z-index:-1}
+.hero .sub{font-size:15.5px;color:var(--brown);max-width:30em}
+.hero-cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn-main{background:linear-gradient(135deg,var(--orange),var(--orange-deep));color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(217,123,79,.32);transition:transform .15s ease,box-shadow .15s ease;display:inline-flex;align-items:center;gap:8px}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(217,123,79,.4)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:11px 22px;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .15s}
+.btn-ghost:hover{border-color:var(--orange)}
+.demo{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:640px}
+.demo-input{flex:1;min-width:190px;background:var(--paper);border:1.5px dashed var(--faint);border-radius:13px;padding:10px 15px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.demo-input b{font-weight:500}
+.caret{width:1.5px;height:1.1em;background:var(--orange-deep);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.caret{animation:none}}
+.demo-btn{background:var(--orange);color:#fff;border:none;border-radius:11px;padding:9px 16px;font-size:13.5px;font-weight:700}
+.demo-arrow{color:var(--faint);flex:none}
+.demo-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--brown);white-space:nowrap}
+.chip b{color:var(--orange-deep);font-weight:700;margin-right:2px}
+.hero-mascot{display:flex;justify-content:center}
+.mascot-frame{width:min(240px,64vw);aspect-ratio:1;border-radius:30px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:16px;display:flex;align-items:center;justify-content:center;position:relative}
+.mascot-frame img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.mascot-tag{position:absolute;background:var(--dark);color:#F6E7D8;font-size:12px;padding:7px 13px;border-radius:13px 13px 13px 4px;line-height:1.45;box-shadow:var(--shadow)}
+.mascot-tag.t1{top:-16px;right:-6px;transform:rotate(3deg)}
+.mascot-tag.t2{bottom:-14px;left:-10px;background:var(--card);color:var(--brown);border:1px solid var(--line);transform:rotate(-2deg)}
+@media (max-width:920px){
+  .hero{padding:48px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-mascot{order:-1}
+  .dot-q{display:none}
+}
+
+/* ============ acts（紧凑版） ============ */
+.act{padding:52px 0 10px;position:relative}
+.act-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:8px}
+.act-num{font-family:var(--serif);font-size:clamp(64px,8vw,116px);font-weight:900;line-height:.9;color:rgba(232,149,109,.22)}
+.act-num i{font-style:normal}
+.act-title h2{font-size:clamp(24px,3.2vw,36px);font-weight:900;line-height:1.28}
+.act-title .en{font-size:11.5px;letter-spacing:.26em;color:var(--orange-deep);font-weight:700;margin-bottom:3px}
+.act-lede{font-family:var(--serif);color:var(--brown);font-size:15px;margin:2px 0 26px;border-left:3px solid var(--orange);padding-left:14px;max-width:40em}
+.act .wrap{position:relative;z-index:1}
+.act-wm{position:absolute;z-index:0;font-family:var(--serif);font-weight:900;font-size:clamp(200px,26vw,330px);line-height:.78;color:rgba(138,122,102,.07);pointer-events:none;user-select:none}
+.vrail{position:absolute;z-index:1;top:130px;left:-58px;writing-mode:vertical-rl;font-family:var(--serif);font-size:11.5px;letter-spacing:.42em;color:var(--faint);opacity:.85;pointer-events:none;user-select:none}
+@media (max-width:1399px){.vrail{display:none}}
+
+/* 三列手机网格：高密度 */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cell{display:flex;flex-direction:column;gap:14px}
+.cell .shot{align-self:center;width:100%;max-width:252px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:var(--shadow);width:100%}
+.phone img{border-radius:15px;width:100%}
+.ph-crop{overflow:hidden;border-radius:15px}
+.ph-crop img{width:100%;object-fit:cover}
+.ph-crop.top{aspect-ratio:400/348}
+.ph-crop.top img{height:100%;object-position:top}
+.ph-crop.bottom{aspect-ratio:400/252}
+.ph-crop.bottom img{height:100%;object-position:bottom}
+.cell-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--orange-deep);letter-spacing:.06em}
+.cell-tag svg{width:15px;height:15px}
+.cell h4{font-size:17px;font-weight:900;line-height:1.4}
+.cell h4.h-lead{font-size:21px}
+.cell p{font-size:13.5px;color:var(--brown)}
+.cell p b{color:var(--ink);font-weight:700}
+@media (max-width:920px){
+  .trio{grid-template-columns:1fr;gap:40px}
+  .cell{max-width:420px;margin:0 auto;text-align:center}
+  .cell p{text-align:left}
+  .act{padding:48px 0 8px}
+}
+
+/* 起幕：双图 + 要点列 */
+.duo{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:32px;align-items:start}
+.pt{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.pt:last-child{border-bottom:none}
+.pt svg{width:17px;height:17px;color:var(--orange-deep);flex:none;margin-top:3px}
+.pt b{display:block;font-size:14.5px;font-family:var(--serif);font-weight:900}
+.pt span{font-size:13px;color:var(--brown);line-height:1.65}
+@media (max-width:920px){.duo{grid-template-columns:1fr;gap:40px}}
+
+/* 见幕：时间参照窄条 */
+.timeref{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px 34px;display:flex;gap:16px;align-items:baseline;justify-content:center;flex-wrap:wrap}
+.timeref .lbl{font-size:12px;color:var(--faint);letter-spacing:.1em}
+.timeref .big{font-family:var(--serif);font-size:clamp(21px,3.1vw,32px);font-weight:900}
+.timeref .big em{font-style:normal;color:var(--orange-deep)}
+
+/* 藏幕 + 尾声合并带 */
+.finale{position:relative;overflow:hidden;padding-bottom:70px}
+.finale .blob{position:absolute;pointer-events:none;border-radius:50% 50% 44% 56%/56% 44% 56% 44%}
+.quote-block{max-width:760px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:32px 44px;position:relative;text-align:center}
+.quote-block .qmark{font-family:var(--serif);font-size:76px;font-weight:900;color:var(--orange);line-height:1;height:44px}
+.quote-block p{font-family:var(--serif);font-size:clamp(19px,2.6vw,25px);font-weight:700;line-height:1.95;color:var(--ink)}
+.quote-block .who{margin-top:12px;display:inline-flex;align-items:center;gap:9px;font-size:12.5px;color:var(--brown)}
+.quote-block .who img{width:34px;height:34px;border-radius:10px}
+.values{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px auto 0;max-width:720px}
+.value{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 17px;font-size:12.5px;color:var(--brown)}
+.value b{color:var(--orange-deep);font-weight:700}
+.final-cta{text-align:center;margin-top:34px}
+.final-cta .hint{margin-top:10px;font-size:12.5px;color:var(--faint)}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--faint);font-size:12.5px}
+.foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.foot-in .brand{font-size:14px}
+footer .right{margin-left:auto}
+@media (max-width:760px){footer .right{margin-left:0}}
+
+/* 装饰字不撑出横向滚动条 */
+.act{overflow:hidden}
+
+/* ============ Demo CTA 强化 ============ */
+.nav-cta{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;font-size:14px;background:linear-gradient(135deg,var(--orange),var(--orange-deep));box-shadow:0 6px 16px rgba(217,123,79,.28)}
+.nav-cta:hover{box-shadow:0 8px 20px rgba(217,123,79,.38)}
+.btn-demo{font-size:17px;padding:16px 34px;font-weight:800;letter-spacing:.02em;box-shadow:0 14px 30px rgba(217,123,79,.42),0 0 0 6px rgba(232,149,109,.14);border:2px solid rgba(255,255,255,.38)}
+.btn-demo:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(217,123,79,.48),0 0 0 8px rgba(232,149,109,.17)}
+.btn-demo svg{width:18px;height:18px}
+.final-cta .btn-demo{font-size:18px;padding:18px 40px}
+.final-cta .hint{max-width:540px;margin-left:auto;margin-right:auto;line-height:1.7}
+@media (max-width:520px){
+  .hero-cta .btn-demo,.final-cta .btn-demo{width:100%;justify-content:center}
+  .hero-cta .btn-ghost{width:100%;display:inline-flex;justify-content:center;text-align:center}
+  .final-cta .btn-demo{font-size:17px;padding:17px 24px}
+  .nav-cta{padding:9px 16px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" data-section="nav">
+  <div class="nav-in">
+    <a class="brand" href="#hero"><img src="./v5/dcf74c128e.jpg" alt="阿拆头像">拆个计划<small>PLANSPLIT</small></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#start">起 · 拆计划</a>
+      <a href="#daily">行 · 打卡</a>
+      <a href="#see">见 · 进步</a>
+      <a href="#keep">藏 · 收藏</a>
+    </nav>
+    <a class="nav-cta" href="./demo.html?v=20261229e">打开 Demo <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="hero" class="hero" data-section="hero">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="dot-q" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker rise rise-1"><i aria-hidden="true"></i>拆个计划 · PlanSplit　学习计划拆分工具</span>
+      <h1 class="rise rise-2"><span class="nw">把遥不可及的目标，</span><br><span class="nw">拆成<em>今天能做</em>的小事。</span></h1>
+      <p class="sub rise rise-3">一句话说出你想学的东西，阿拆帮你拆成知识栈，代码排成每天可勾选的小任务。打卡、专注、结算、回看——每一步都算数。</p>
+      <div class="hero-cta rise rise-4">
+        <a class="btn-main btn-demo" href="./demo.html?v=20261229e">立即打开网页版 Demo
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn-ghost" href="#start">先了解怎么用</a>
+      </div>
+      <div class="demo rise rise-5" role="img" aria-label="演示：输入一句话目标，拆解成知识栈候选">
+        <div class="demo-input"><b>我想学会吉他弹唱</b><span class="caret" aria-hidden="true"></span></div>
+        <span class="demo-btn">拆解</span>
+        <span class="demo-arrow" aria-hidden="true">→</span>
+        <div class="demo-chips">
+          <span class="chip"><b>栈</b>基础和弦</span>
+          <span class="chip"><b>栈</b>左手按弦</span>
+          <span class="chip">+ 3 个候选…</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-mascot rise rise-3">
+      <div class="mascot-frame float">
+        <img src="./v5/dcf74c128e.jpg" alt="阿拆：黑耳、雾霾蓝斑、橙色腮红的小狗头吉祥物">
+        <span class="mascot-tag t1">阿拆 · 拆解小助手</span>
+        <span class="mascot-tag t2">今天先做小事，就够了</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- ================= 壹 · 起 ================= -->
+<section id="start" class="act" data-section="act1-start">
+  <span class="act-wm" aria-hidden="true" style="right:-24px;top:130px">起</span>
+  <span class="vrail" aria-hidden="true">把想学的东西拆成每天的小步子</span>
+  <div class="wrap">
+    <div class="act-head rv">
+      <div class="act-num" aria-hidden="true">壹</div>
+      <div class="act-title">
+        <div class="en">ACT 1 · 计划的诞生</div>
+        <h2>写下，然后拆开</h2>
+      </div>
+    </div>
+    <p class="act-lede rv">面对庞杂目标无从下手？先写下来，剩下的交给拆解——四步向导，一分钟出计划。</p>
+    <div class="duo">
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/2cecbadca1.jpg" alt="新建计划向导：输入「我想…」+ 拆解按钮 + 8 个预设模板"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          新建计划
+        </span>
+        <h4 class="h-lead">一句话，说清目标</h4>
+        <p>写「我想……」点一下拆解，AI 给出最多 5 个知识栈候选；<b>8 个预设模板</b>（绘画、Python、吉他弹唱…）点一下直接带入。</p>
+      </div>
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/49acc6ce9d.png" alt="目标地图：知识点、知识栈、目标三级树状图，已点亮 0/16"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6.8c4 1.2 7 2.6 9 4.4"/><path d="M7.5 17.2c4-1.2 7-2.6 9-4.4"/></svg>
+          目标地图
+        </span>
+        <h4>16 个知识点，等你点亮</h4>
+        <p>拆解结果长成「目标 → 知识栈 → 知识点」的树状星图，学一个亮一个——进度是看得见的一张图，不催、不愧疚。</p>
+      </div>
+      <div class="rv">
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>
+          配置参数 · 拆解排程
+        </span>
+        <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><div><b>四个参数定节奏</b><span>期限、每日时长、知识点比重，比重高的占格多、排位靠前，多知识点按天交错混排</span></div></div>
+        <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><div><b>AI 拆内容，代码排日程</b><span>拆解交给 AI，排期是确定性算法——结果稳定、可预测、零成本</span></div></div>
+        <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><div><b>改计划不推倒重来</b><span>已完成的任务锁定不动，只按新比重重排剩下的部分</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 贰 · 行 ================= -->
+<section id="daily" class="act" data-section="act2-daily">
+  <span class="act-wm" aria-hidden="true" style="left:-30px;bottom:40px">行</span>
+  <span class="vrail" aria-hidden="true">每天只做今天的小事</span>
+  <div class="wrap">
+    <div class="act-head rv">
+      <div class="act-num" aria-hidden="true">贰</div>
+      <div class="act-title">
+        <div class="en">ACT 2 · 每天的循环</div>
+        <h2>每天，只做今天的小事</h2>
+      </div>
+    </div>
+    <p class="act-lede rv">计划再大，落到今天也只有几件小事。打卡 → 专注 → 结算，三步走完，今天就算数。</p>
+    <div class="trio">
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/0ef56142fd.jpg" alt="打卡页：环形进度 2/4、任务分组列表、结算按钮"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M9 13l2.2 2.2L16 10.5"/></svg>
+          每日打卡
+        </span>
+        <h4 class="h-lead">勾掉今天的 2 / 4</h4>
+        <p>勾完划线变灰，像手账上划掉待办。<b>任务太大？长按任务卡随时再拆解</b>；「积压 0 分钟」，欠账一眼看清。每件任务带学习方法标签：弄懂、举例、讲清楚、收尾。</p>
+      </div>
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/ef565f1273.png" alt="专注时钟：全屏深色界面，00:12 倒计时与任务队列"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+          专注时钟
+        </span>
+        <h4>深色沉浸，只做这一项</h4>
+        <p>全屏倒计时 + 任务队列，<b>项与项之间自动排 5 分钟休息</b>，不用自己掐番茄钟；点「最小化」挂成小窗，随时查其他页面。</p>
+      </div>
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/caf7491f65.png" alt="结算页：完成 4 项、投入 45 分钟、日记一句话、贴纸选择网格"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h3"/></svg>
+          结算 · 手记与贴纸
+        </span>
+        <h4>一天收尾，一句话就够</h4>
+        <p>今天几项、几分钟，结算页替你数好；写一句手记，<b>挑 3 张贴纸贴进手账</b>。阿拆每天换着法子夸你：「4 项全清，明天轻装上阵。」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 叁 · 见 ================= -->
+<section id="see" class="act" data-section="act3-progress">
+  <span class="act-wm" aria-hidden="true" style="right:-16px;top:56%">见</span>
+  <span class="vrail" aria-hidden="true">让每一分钟投入都有回音</span>
+  <div class="wrap">
+    <div class="act-head rv">
+      <div class="act-num" aria-hidden="true">叁</div>
+      <div class="act-title">
+        <div class="en">ACT 3 · 回看的时刻</div>
+        <h2>看得见的进步</h2>
+      </div>
+    </div>
+    <p class="act-lede rv">坚持最怕没有反馈。曲线、热力图、生活化换算——让每一分钟投入都有回音。</p>
+    <div class="trio">
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/a0414c6851.jpg" alt="进度页：投入曲线、目标地图、总时长积累、时间参照、打卡热力"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M6 15l4-5 4 3 5-7"/></svg>
+          进度总览
+        </span>
+        <h4 class="h-lead">实际 vs 计划，一条曲线</h4>
+        <p>虚线是承诺，实线是你走过的路；周 / 月 / 总体三个口径随时切，活跃日、日均完成量摆在明面上。</p>
+      </div>
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><div class="ph-crop top"><img src="./v5/d0c5478226.png" alt="打卡热力·按月：五档橙阶月历格子，休息日可拖动"></div></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          打卡热力图
+        </span>
+        <h4>五档橙阶，别辜负深色格</h4>
+        <p>还没开始 → 开了个头 → 过半 → 刚好达标 → 超额完成；<b>休息日可拖动</b>到别的日期，计划为生活让路。</p>
+      </div>
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/a5820fded3.jpg" alt="问问阿拆：AI 对话页，建议提问胶囊与每日 10 次配额"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>
+          问问阿拆
+        </span>
+        <h4>不闲聊，只懂你的计划</h4>
+        <p>守在底部导航正中央，只回答你知识栈里的问题，还能<b>帮你调整计划、自动重排</b>；每天 10 次，够用。</p>
+      </div>
+    </div>
+    <div class="timeref rv" role="img" aria-label="时间参照：今天投入的 30 分钟，等于放松看 1 集情景喜剧">
+      <span class="lbl">时间参照</span>
+      <span class="big">今天投入的 30 分钟 = 放松看 <em>1 集</em> 情景喜剧</span>
+      <span class="lbl">原来坚持，没有想象中那么贵。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 肆 · 藏 + 尾声 ================= -->
+<section id="keep" class="act finale" data-section="act4-keep">
+  <span class="act-wm" aria-hidden="true" style="left:-28px;top:110px">藏</span>
+  <span class="vrail" aria-hidden="true">坚持过的日子都收藏起来</span>
+  <div class="blob" style="top:30px;left:-120px;width:280px;height:280px;background:rgba(123,147,168,.13)"></div>
+  <div class="blob" style="bottom:0;right:-110px;width:320px;height:320px;background:rgba(232,149,109,.14)"></div>
+  <div class="wrap">
+    <div class="act-head rv">
+      <div class="act-num" aria-hidden="true">肆</div>
+      <div class="act-title">
+        <div class="en">ACT 4 · 留下来的东西</div>
+        <h2>坚持过的日子，都收藏起来</h2>
+      </div>
+    </div>
+    <p class="act-lede rv">学完的计划不该消失——它们变成书架上的一本书、一本翻得动的手账、一面渐渐点亮的徽章墙。</p>
+    <div class="trio">
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/5b78edb639.png" alt="书架页：拟物木书架，第一层在读的「吉他弹唱」，竖排书脊与缎带书签"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5v16H6a2 2 0 0 1-2-2V4Z"/><path d="M9 4h5v16H9z"/><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4z"/><path d="M6.5 8h1"/><path d="M16.5 8h1"/></svg>
+          书架
+        </span>
+        <h4 class="h-lead">学完的计划，变成一本书</h4>
+        <p>每个周期一本竖排书脊的书，插在木书架上：在读、待读、已归档；缎带书签夹在正读到的那页，归档的书只读、不怕改坏。</p>
+      </div>
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><div class="ph-crop bottom"><img src="./v5/d0c5478226.png" alt="手账·一个周期一本：翻开手账，图在上手记在下，一页一日"></div></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M8 3v18"/><path d="M13 7h4"/><path d="M13 11h4"/></svg>
+          手账
+        </span>
+        <h4>一周期一本，空日子不记入</h4>
+        <p>图在上、手记在下，一页一日，贴纸都贴在这里；<b>空日子不记入</b>——不制造愧疚感，是这个产品的底线。</p>
+      </div>
+      <div class="cell rv">
+        <div class="shot"><div class="phone"><img src="./v5/c2ce4424bc.png" alt="徽章墙：第一次全局徽章 2/10 点亮，计划内徽章按类型计数"></div></div>
+        <span class="cell-tag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 7 21l5-2.6L17 21l-2-6.5"/></svg>
+          徽章墙
+        </span>
+        <h4>第一次只亮一次，之后按类收集</h4>
+        <p>「第一次完成打卡」全局独一无二；打卡、专注、手记各有计数徽章越攒越多，没点亮的带小锁——悬念留给未来的你。</p>
+      </div>
+    </div>
+
+    <div class="quote-block rv">
+      <div class="qmark" aria-hidden="true">“</div>
+      <p>把那些觉得遥不可及的目标，拆解成每天可以完成的小事。<br>一步一个脚印，量变或许会带来质变。</p>
+      <div class="who"><img src="./v5/21c52a70e9.png" alt="阿拆微笑表情">阿拆 · 会一直在这里，见证你的成长</div>
+    </div>
+    <div class="values rv" role="list" aria-label="产品价值观">
+      <span class="value" role="listitem">日记 <b>一句话就够</b></span>
+      <span class="value" role="listitem"><b>空日子不记入</b>，不制造愧疚</span>
+      <span class="value" role="listitem">休息日可拖动，计划让路生活</span>
+      <span class="value" role="listitem">今天没做完？<b>明天轻装上阵</b></span>
+    </div>
+    <div class="final-cta rv">
+      <a class="btn-main btn-demo" href="./demo.html?v=20261229e">立即打开网页版 Demo
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </a>
+      <div class="hint">不用下载、不用注册，点开就能新建计划；数据只保存在你自己的浏览器里。</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer data-section="footer">
+  <div class="wrap foot-in">
+    <a class="brand" href="#hero"><img src="./v5/dcf74c128e.jpg" alt="阿拆头像">拆个计划<small>PLANSPLIT</small></a>
+    <span>把想学的东西，拆成每天的小步子</span>
+    <span class="right">发起人 Roxie · 阿拆陪你打卡</span>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}});
+  },{threshold:.14,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
+<!-- 注：部分内容可能由AI生成 -->

@@ -1,0 +1,12 @@
+<view wx:if="{{visible}}" class="badge-toast" style="top:{{topPad}}px">
+  <view class="bget {{on ? 'on' : ''}}" bindtap="onTap">
+    <view class="bget-stamp">
+      <image wx:if="{{src}}" class="badge-img" src="{{src}}" />
+      <text wx:else class="stamp-txt">章</text>
+    </view>
+    <view class="bget-txt">
+      <text class="bget-title">获得徽章 · {{name}}</text>
+      <text class="bget-desc">{{desc}}</text>
+    </view>
+  </view>
+</view>

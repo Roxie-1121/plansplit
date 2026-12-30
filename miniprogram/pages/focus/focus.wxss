@@ -1,0 +1,17 @@
+@import "../../styles/proto.wxss";
+
+/* H5 的专注层没有导航栏，直接占满视口；小程序用自定义导航并补安全区 */
+/* H5 的 112rpx 顶部留白本身已包含状态栏高度；不要再叠加 env(safe-area-inset-top)，否则真机会比开发者工具整体下沉约一个状态栏，布局失衡 */
+.focus-ov { position: fixed; z-index: 20; padding-top: 123.2rpx; padding-bottom: calc(52rpx + env(safe-area-inset-bottom)); }
+.fl-ck .chk-ic, .fw-ck .chk-ic { width: 22rpx; height: 22rpx; display: block; }
+.fw-ck { width: 30rpx; height: 30rpx; border-radius: 8rpx; border: 2rpx solid rgba(27,29,33,.2); display: flex; align-items: center; justify-content: center; background: #FFF; }
+.fw-ck.on { background: var(--orange); border-color: var(--orange); }
+.btn-full.off, .fo-btn.off { opacity: .5; box-shadow: none; pointer-events: none; }
+
+/* H5 的 .fo-ring 是 SVG 圆环，小程序改 conic-gradient 画同样粗细的环 */
+.fo-ring-css { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
+.fo-ring-hole { width: 366rpx; height: 366rpx; border-radius: 50%; background: #1B1410; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13.2rpx; box-shadow: inset 0 0 0 2rpx rgba(255,243,230,.05); }
+.fo-ring-hole .h5-b { font-family: var(--font-num); font-size: 88rpx; font-weight: 600; letter-spacing: 3rpx; color: #FFF3E6; }
+.fo-ring-hole .h5-small { font-size: 23.1rpx; color: rgba(255,243,230,.55); }
+.fo-ring-hole .h5-small.over { color: #FF8A5B; }
+.fo-lyrics .fo-track { will-change: transform; }

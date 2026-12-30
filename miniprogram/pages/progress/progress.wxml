@@ -1,0 +1,198 @@
+<wxs src="../../utils/style.wxs" module="sty" />
+<view class="view">
+  <view class="scroll">
+    <view class="nav-space" style="height:{{navTop}}px"></view>
+    <block wx:if="{{!hasPlan}}">
+      <view class="topbar" style="padding-right:{{capsulePad}}px"><view class="topbar-texts"><view class="h1">进度</view></view></view>
+      <view class="empty">
+        <view class="empty-ic">◎</view>
+        <text class="h5-b">{{emptyTitle}}</text>
+        <view class="h5-p">{{emptyDesc}}</view>
+        <view wx:for="{{emptyBtns}}" wx:for-item="b" wx:key="label" class="h5-btn {{b.cls}}" data-act="{{b.act}}" data-id="{{b.id}}" bindtap="onEmptyBtn" style="margin-top:{{b.mt}}rpx">{{b.label}}</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="topbar topbar-plan" style="padding-right:{{capsulePad}}px">
+        <view class="topbar-texts">
+          <view class="h1">进度</view>
+          <text class="h5-small topbar-sub">周期第 <text class="h5-b dnum">{{dayIdx}}</text> 天 / 总 <text class="h5-b dnum">{{days}}</text> 天</text>
+        </view>
+      </view>
+
+      <view wx:if="{{tabs.length > 1}}" class="plantabs">
+        <view wx:for="{{tabs}}" wx:for-item="tab" wx:key="id" class="ptab2 {{tab.color}} {{tab.active ? 'active' : ''}}" data-id="{{tab.id}}" bindtap="onSwitchPlan">
+          <text class="h5-b">{{tab.name}}</text>
+          <text class="h5-small">{{tab.sub}}</text>
+        </view>
+      </view>
+
+      <view class="seg seg-dim">
+        <text class="h5-span {{dim === 'week' ? 'on' : ''}}" data-dim="week" bindtap="onDim">周</text>
+        <text class="h5-span {{dim === 'month' ? 'on' : ''}}" data-dim="month" bindtap="onDim">月</text>
+        <text class="h5-span {{dim === 'all' ? 'on' : ''}}" data-dim="all" bindtap="onDim">总体</text>
+      </view>
+
+      <view class="kpi-hero card">
+        <view class="batt-wrap">
+          <view class="batt">
+            <view class="fill" style="{{sty.pctW(battW)}}"></view>
+            <text class="tk" style="left:25%"><text class="h5-i l">25</text></text>
+            <text class="tk" style="left:50%"><text class="h5-i l">50</text></text>
+            <text class="tk" style="left:75%"><text class="h5-i l">75</text></text>
+          </view>
+        </view>
+        <view class="kh">
+          <text class="h5-b">{{shownDone}}<text class="h5-i"> / {{shownTotal}} 项</text></text>
+          <text class="h5-span kh-pct">{{scopeLabel}} <text class="h5-em">{{shownPct}}%</text></text>
+          <view class="s">活跃日 <text class="h5-span b">{{activeN}}</text> · 日均 <text class="h5-span b">{{avg}}</text> 项</view>
+        </view>
+      </view>
+
+      <view class="kpi-two km-grid">
+        <view class="card km-chart">
+          <view class="km-chart-head">
+            <text class="kt">投入曲线</text><text class="km-chart-dot">·</text>
+            <text class="km-chart-sub">累计完成 <text class="km-num">{{chart.actualTotal}}</text> / 计划 <text class="km-num">{{chart.planTotal}}</text> min</text>
+          </view>
+          <view class="km-chart-legend">
+            <view class="km-lg"><view class="km-line-dot"></view><text>实际</text></view>
+            <view class="km-lg"><view class="km-line-dash"></view><text>计划</text></view>
+          </view>
+          <block wx:if="{{!chart.empty}}">
+            <view class="km-chart-plot">
+              <view class="km-base" style="top:{{chart.baseTop}}rpx"></view>
+              <view wx:if="{{chart.today}}" class="km-today-line" style="left:{{chart.today.left}}rpx;top:{{chart.today.top}}rpx;height:{{chart.today.height}}rpx"></view>
+              <view wx:for="{{chart.planSegs}}" wx:key="id" class="km-seg plan" style="left:{{item.left}}rpx;top:{{item.top}}rpx;width:{{item.width}}rpx;transform:rotate({{item.deg}}deg)"></view>
+              <view wx:for="{{chart.actSegs}}" wx:key="id" class="km-seg actual" style="left:{{item.left}}rpx;top:{{item.top}}rpx;width:{{item.width}}rpx;transform:rotate({{item.deg}}deg)"></view>
+              <view wx:if="{{chart.dot}}" class="km-chart-dotend" style="left:{{chart.dot.left}}rpx;top:{{chart.dot.top}}rpx"></view>
+              <view wx:if="{{chart.today}}" class="km-today-label" style="left:{{chart.today.left}}rpx;top:{{chart.today.labelTop}}rpx">今日</view>
+            </view>
+            <view class="km-chart-x"><text wx:for="{{chart.labels}}" wx:key="*this">{{item}}</text></view>
+          </block>
+          <view wx:else class="km-chart-empty">当前统计范围不在本周期内</view>
+        </view>
+        <view class="card km-entry" bindtap="onOpenTargetMap">
+          <view class="kt">目标地图</view>
+          <view class="km-entry-tip">点击进入</view>
+          <image class="km-ico" src="/assets/icons/target-map.png" mode="aspectFit" />
+        </view>
+        <view class="card km-total">
+          <view class="kt">总时长积累</view>
+          <view class="kv" style="margin-top: 19.8rpx"><text class="h5-b" style="font-size: 50.6rpx">{{timeNum}}</text> {{timeUnit}}</view>
+          <view class="kv-sub">专注另算：{{focusLine}}</view>
+        </view>
+        <view class="card km-ref">
+          <view class="kt">时间参照</view>
+          <view class="kv" style="margin-top: 19.8rpx">
+            <block wx:if="{{refHas}}"><text class="h5-em ref-n">{{refNum}}</text> {{refUnit}}{{refNoun}}</block>
+            <block wx:else>{{refPlain}}</block>
+          </view>
+          <view wx:if="{{refHas}}" class="kv-sub">（{{refLabel}}）</view>
+        </view>
+      </view>
+
+      <view class="heat">
+        <view class="heat-top">
+          <view class="heat-title">打卡热力 · 按月</view>
+          <view class="mnav">
+            <text class="h5-s" data-heat="-1" bindtap="onHeatNav">‹</text>
+            <text class="h5-b">{{heatMonthLabel}}</text>
+            <text class="h5-s" data-heat="1" bindtap="onHeatNav">›</text>
+          </view>
+        </view>
+        <view class="cal card">
+          <block wx:for="{{calCells}}" wx:key="idx">
+            <block wx:if="{{item.blank}}">
+              <view class="h5-i blank"></view>
+            </block>
+            <block wx:elif="{{item.mode === 'rest'}}">
+              <view class="h5-i rest {{item.today ? 'today' : ''}} {{dragKey === item.key ? 'dragging' : ''}}" data-restday="{{item.key}}" data-key="{{item.key}}" catchtouchmove="onRestMove" bindtouchstart="onRestStart" bindtouchend="onRestEnd" bindtouchcancel="onRestEnd"><text class="h5-s">{{item.day}}</text></view>
+            </block>
+            <block wx:elif="{{item.mode === 'active'}}">
+              <view class="h5-i cal-day {{item.cls}} {{item.today ? 'today' : ''}} {{dragActive ? 'drop-target' : ''}} {{hiKey === item.key ? 'drop-hi' : ''}} {{noKey === item.key ? 'drop-no' : ''}}" data-day="{{item.key}}" data-key="{{item.key}}" bindtap="onDayTap"><text class="h5-s">{{item.day}}</text></view>
+            </block>
+            <block wx:else>
+              <view class="h5-i {{item.cls}} {{item.today ? 'today' : ''}}"><text class="h5-s">{{item.day}}</text></view>
+            </block>
+          </block>
+        </view>
+        <view class="heat-lg">
+          <view class="h5-span"><view class="h5-i" style="background:#DFDBCF"></view><text>还没开始</text></view>
+          <view class="h5-span"><view class="h5-i" style="background:#F6DFC9"></view><text>开了个头</text></view>
+          <view class="h5-span"><view class="h5-i" style="background:#F0C39A"></view><text>过半</text></view>
+          <view class="h5-span"><view class="h5-i" style="background:#EAA470"></view><text>刚好达标</text></view>
+          <view class="h5-span"><view class="h5-i" style="background:#E28A48"></view><text>超额完成</text></view>
+          <view class="h5-span"><view class="h5-i" style="background:repeating-linear-gradient(45deg,#F2EEE4 0 6rpx,#E5E0D2 6rpx 12rpx)"></view><text>休息日</text></view>
+          <text class="heat-tip">休息日可拖动至其他日期</text>
+        </view>
+      </view>
+
+      <view class="sec-head">
+        <text class="st">手账 · 一个周期一本</text>
+        <text class="more" data-act="journal" bindtap="onJournal">整本可点 ›</text>
+      </view>
+      <view class="jcard card" data-act="journal" bindtap="onJournal">
+        <view class="jbook"><text class="jt">{{cycleName}}</text><text class="js">周期 1</text></view>
+        <view class="jinfo">
+          <text class="h5-b">翻开手账</text>
+          <view class="h5-p">图在上、手记在下，一页一日；往回翻就是走过的每一天。</view>
+          <text class="h5-span jl">已记 {{journalCount}} 页 · 空日子不记入</text>
+        </view>
+      </view>
+
+      <view class="sec-head">
+        <text class="st">这个计划里攒下的</text>
+        <text class="h5-span quota">收集章 {{collectCount}}</text>
+      </view>
+      <view class="badges card">
+        <view class="bt2" style="margin-top: 4.4rpx">收集章 · 打卡行为掉落<text class="h5-span">一天各限一枚</text></view>
+        <view class="row">
+          <view wx:for="{{planBadges}}" wx:key="name" class="bw {{item.on ? '' : 'off'}}" data-name="{{item.name}}" data-desc="{{item.desc}}" data-state="{{item.state}}" data-on="{{item.onFlag}}" bindtap="onBadgeTap">
+            <view class="stamp bstamp {{item.on ? 'lit' : 'q'}}">
+              <image class="badge-img" src="{{item.src}}" />
+              <text wx:if="{{item.n}}" class="h5-i bs-n">×{{item.n}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="dock">
+    <tabbar-h5 current="progress" />
+  </view>
+
+  <view wx:if="{{dragActive}}" class="drag-ghost" style="left:{{ghostX}}px;top:{{ghostY}}px">休息日</view>
+
+  <view wx:if="{{daySheetOpen}}" class="overlay bottom on" bindtap="closeSheets" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">{{dayTitle}}<text class="h5-small">{{dayRest ? '休息日' : '活跃日'}} · 共 {{dayTotal}} 项</text></view>
+      <block wx:if="{{dayTotal}}">
+        <view class="day-list">
+          <view wx:for="{{dayList}}" wx:key="id" class="day-li">
+            <view class="dot" style="background:{{item.color}}"></view>
+            <view class="dl-t"><text class="h5-b">{{item.title}}</text><text class="h5-small">{{item.topic}} · {{item.minutes}} min</text></view>
+            <text class="st-tag {{item.done ? 'ok' : ''}}">{{item.state}}</text>
+          </view>
+        </view>
+      </block>
+      <block wx:else><view class="h5-p empty-txt">这天没有排任务。</view></block>
+      <view class="sumrow">{{daySum}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{badgeOpen}}" class="overlay on" bindtap="closeBadge" catchtouchmove="noop">
+    <view class="modal bdetail" catchtap="noop">
+      <view class="bd-head">
+        <text class="h5-b">{{badgeName}}</text>
+        <text class="h5-em bd-state {{badgeOn ? 'on' : ''}}">{{badgeState}}</text>
+      </view>
+      <view class="h5-p">{{badgeDesc}}</view>
+    </view>
+  </view>
+<badge-toast id="badgeToast" />
+  <tour-guide id="tourGuide" bind:advance="onTourAdvance" bind:skip="onTourSkip" />
+  <page-loading show="{{pageLoading}}" />
+</view>

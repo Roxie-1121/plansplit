@@ -1,0 +1,79 @@
+<view class="view">
+  <view wx:if="{{stage === 'config'}}" class="overlay bottom on" bindtap="onBack" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">开始专注<text class="h5-small">一项做完，歇一会儿，再做下一项</text></view>
+      <view class="sh-lb">这次做哪几项（按顺序来）</view>
+      <view class="flist">
+        <view wx:for="{{tasks}}" wx:key="id" class="fli {{item.on ? 'on' : ''}}" data-t="{{item.id}}" data-id="{{item.id}}" bindtap="onTaskToggle">
+          <view class="fl-ck"><image wx:if="{{item.on}}" class="chk-ic" src="/assets/icons/check.png" /></view>
+          <view class="fl-t"><text class="h5-b">{{item.title}}</text><text class="h5-small">{{item.stack}} · {{item.minutes}} 分钟</text></view>
+        </view>
+      </view>
+      <view class="sh-lb">每项之间休息</view>
+      <view class="chips-line">
+        <text wx:for="{{breakOptions}}" wx:key="m" class="h5-span {{item.on ? 'on' : ''}}" data-b="{{item.m}}" data-m="{{item.m}}" bindtap="onBreak">{{item.m}} 分钟</text>
+      </view>
+      <view class="fsum">{{totalText}}</view>
+      <view id="beginFocus" class="h5-btn btn-full {{pickedCount ? '' : 'off'}}" style="width:100%;margin-top: 26.4rpx;margin-bottom: 13.2rpx" bindtap="onBegin">开始专注</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{stage === 'running'}}" class="focus-ov">
+    <view class="fo-top" style="padding-right:{{navRight}}px">
+      <text class="h5-span">{{phaseLabel}}</text>
+      <text class="fo-min" bindtap="onMin">最小化</text>
+    </view>
+    <view class="fo-ring">
+      <view class="fo-ring-css" style="{{ringStyle}}">
+        <view class="fo-ring-hole">
+          <text class="h5-b">{{timeText}}</text>
+          <text class="h5-small {{subOver ? 'over' : ''}}">{{subText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="fo-lyrics">
+      <view class="fo-track" style="transform:translateY({{trackY}}px);transition:{{trackNoTrans ? 'none' : ''}}">
+        <block wx:for="{{lines}}" wx:key="id">
+          <view wx:if="{{item.type === 'rest'}}" class="fo-line rst {{item.on ? 'on' : ''}}"><view class="h5-i"></view><text class="h5-span">{{item.text}}</text><view class="h5-i"></view></view>
+          <view wx:else class="fo-line tsk {{item.on ? 'on' : ''}}"><text class="h5-b">{{item.title}}</text><text class="h5-small">{{item.sub}}</text></view>
+        </block>
+      </view>
+    </view>
+    <view class="fo-acts">
+      <view class="h5-btn fo-btn ghost" bindtap="onPause">{{paused ? '继续' : '暂停'}}</view>
+      <view wx:if="{{isBreak}}" class="h5-btn fo-btn" bindtap="onSkipBreak">跳过休息</view>
+      <view wx:else id="foDone" class="h5-btn fo-btn" bindtap="onDoneTask">完成这项</view>
+    </view>
+    <view class="fo-foot"><text class="h5-span" bindtap="onAskEnd">结束专注</text></view>
+    <view wx:if="{{endAsk}}" class="fo-prompt on">
+      <view class="fo-pcard">
+        <text class="h5-b">结束这次专注？</text>
+        <view class="h5-p">已经专注 {{endMins}} 分钟，已完成的打卡不会丢。</view>
+        <view class="fo-prow">
+          <view class="h5-btn fo-btn ghost" bindtap="onCancelEnd">继续专注</view>
+          <view class="h5-btn fo-btn" bindtap="onConfirmEnd">结束</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{stage === 'summary'}}" class="overlay on" bindtap="onSummaryDone">
+    <view class="modal" catchtap="noop">
+      <text class="h5-b" style="display:block">这一场专注收工了</text>
+      <view class="fsum-grid">
+        <view class="h5-div"><text class="h5-b">{{sumMins}}</text><text class="h5-small">专注分钟</text></view>
+        <view class="h5-div"><text class="h5-b">{{sumDone}}</text><text class="h5-small">完成项</text></view>
+        <view class="h5-div"><text class="h5-b">{{sumSeg}}</text><text class="h5-small">专注段数</text></view>
+      </view>
+      <view class="fwrite" bindtap="onToggleWrite">
+        <view class="h5-i fw-ck {{writeNote ? 'on' : ''}}"><image wx:if="{{writeNote}}" class="chk-ic" src="/assets/icons/check.png" /></view>
+        <text class="h5-span">顺手写进今天的手记</text>
+      </view>
+      <view class="mrow"><view class="h5-btn mb" bindtap="onAgain">再来一场</view></view>
+    </view>
+  </view>
+<badge-toast id="badgeToast" />
+  <tour-guide id="tourGuide" bind:advance="onTourAdvance" bind:skip="onTourSkip" />
+  <page-loading show="{{pageLoading}}" />
+</view>

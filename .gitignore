@@ -1,0 +1,29 @@
+# 机密与本地配置
+_key.txt
+_ai_key.txt
+**/_key.txt
+**/_ai_key.txt
+.env
+.env.*
+*.key
+project.private.config.json
+web/config.local.js
+
+# 依赖与构建
+node_modules/
+dist/
+build/
+out/
+*.log
+npm-debug.log*
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+
+# H5 build intermediates
+h5-src/拆个计划-拆解实验-D.html
+h5-src/_build/bundle.check.js

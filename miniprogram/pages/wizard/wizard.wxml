@@ -1,0 +1,275 @@
+<wxs src="../../utils/style.wxs" module="sty" />
+<view class="view">
+  <view class="scroll" style="padding-bottom:{{step === 2 ? '208rpx' : (step === 3 && !loading ? 'calc(220rpx + env(safe-area-inset-bottom))' : '80rpx')}}">
+    <view class="navbar" style="margin-top:{{statusBar}}px;padding-right:{{navRight}}px">
+      <view class="back" data-act="back" bindtap="onWizBackTap"><image class="back-ic" src="/assets/icons/back.png" /></view>
+      <view class="nt">{{navTitle}}</view>
+      <view class="stepno">{{navStep}}</view>
+    </view>
+    <view class="steps">
+      <view wx:for="{{steps}}" wx:key="n" class="h5-i {{item.on ? 'on' : ''}}"></view>
+    </view>
+
+    <!-- 第 1 步：目标 + 知识栈候选 -->
+    <block wx:if="{{step === 1}}">
+      <view class="pep" style="margin-top: 13.2rpx">
+        <view class="ava {{bubMood}}" style="width:80rpx;height:80rpx"><image class="h5-img" src="{{bubAva}}" mode="aspectFill" /></view>
+        <view><view class="bub">{{bubText}}</view><view wx:if="{{bubNote}}" class="bub-note">{{bubNote}}</view></view>
+      </view>
+      <view class="goal-input card">
+        <input class="gi-inp" maxlength="60" placeholder="我想..." placeholder-class="gi-ph" value="{{goal}}" bindinput="onGoalInput" bindconfirm="onGoalSend" confirm-type="done" />
+        <view class="goal-send {{aiBusy ? 'off' : ''}}" data-act="goalSend" bindtap="onGoalSend">拆解</view>
+      </view>
+      <view class="sec-head"><text class="st">预设模板</text><text class="h5-span more">点一下直接带入</text></view>
+      <view class="chips-scroll">
+        <view wx:for="{{templates}}" wx:key="key" class="chip2 {{templateKey === item.key ? 'on' : ''}}" data-key="{{item.key}}" bindtap="onTemplateTap">{{item.label}}</view>
+      </view>
+      <view class="sec-head"><text class="st">知识栈候选</text><text class="h5-span cnt5">{{pickedText}}</text></view>
+      <view class="card" style="padding: 26.4rpx">
+        <block wx:if="{{candidates.length}}">
+          <view wx:for="{{candidates}}" wx:key="name" class="cand" data-cand="{{item.i}}" data-i="{{item.i}}" bindtap="onCandTap">
+            <view class="chk2 {{item.checked ? '' : 'off'}}"><image class="chk-ic" src="/assets/icons/check.png" /></view>
+            <view class="ct">{{item.name}}<text class="h5-small">{{item.meta}}</text></view>
+          </view>
+        </block>
+        <view wx:else class="h5-p empty-txt">{{candEmptyText}}</view>
+      </view>
+      <view class="h5-btn btn-full" data-act="next1" bindtap="onNext1">下一步 · 配置参数</view>
+    </block>
+
+    <!-- 第 2 步：参数 -->
+    <block wx:elif="{{step === 2}}">
+      <view class="card group" style="margin-top: 35.2rpx">
+        <view class="grow">
+          <view class="fl">计划名称</view>
+          <view class="fv-inline"><input class="fv-inp" id="nameInp" maxlength="12" value="{{name}}" bindinput="onNameInput" bindblur="onNameBlur" /></view>
+        </view>
+        <view class="grow cols2">
+          <view>
+            <view class="fl">起始日期</view>
+            <picker mode="date" value="{{start}}" start="{{today}}" bindchange="onStartChange">
+              <view class="fv-inp">{{start}}</view>
+            </picker>
+          </view>
+          <view>
+            <view class="fl">学习期限/天</view>
+            <view class="fv-inline"><input class="fv-inp" type="number" id="daysInp" maxlength="2" value="{{days}}" bindinput="onDaysInput" bindblur="onDaysBlur" /><text class="h5-span fv-rng">7~90</text></view>
+          </view>
+        </view>
+      </view>
+      <view class="card group" style="margin-top: 35.2rpx">
+        <view class="grow" id="minBlock">
+          <view class="fl">每日投入</view>
+          <view class="fv" id="minLabel">{{minutesLabel}}</view>
+          <view class="slider" id="minSlider" bindtouchstart="onMinStart" catchtouchmove="onMinMove" bindtouchend="onMinEnd" bindtouchcancel="onMinEnd">
+            <text class="h5-span rng">30 ~ 160</text>
+            <view class="fill" style="{{sty.pctW(minutesPct)}}"></view>
+            <view class="knob" style="{{sty.pctL(minutesPct)}}"></view>
+          </view>
+          <view class="fnote">每日任务会按分钟精确排满投入</view>
+        </view>
+        <view class="grow">
+          <view class="fl">休息日</view>
+          <view class="dchips">
+            <view wx:for="{{restChips}}" wx:key="dw" class="h5-span {{item.on ? 'on' : ''}}" data-rest="{{item.dw}}" data-dw="{{item.dw}}" bindtap="onRestTap">
+              <text class="h5-i">{{item.label}}</text>
+              <text class="h5-b">{{item.on ? '休' : ''}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="grow">
+          <view class="fl">栈级比重<text class="h5-span mini-link" data-act="resetW" bindtap="onResetWeights">恢复初始</text></view>
+          <view class="dual">
+            <view wx:for="{{weights}}" wx:key="name" class="h5-i" style="{{sty.weightBar(item.weight, item.color)}}"></view>
+          </view>
+          <view class="wrows">
+            <view wx:for="{{weights}}" wx:key="name" class="wrow">
+              <text class="wn" style="color:{{item.color}}">{{item.name}}</text>
+              <view class="wrange" data-w="{{item.i}}" data-i="{{item.i}}" bindtouchstart="onWeightStart" catchtouchmove="onWeightMove" bindtouchend="onWeightEnd" bindtouchcancel="onWeightEnd">
+                <view class="wr-track"><view class="wr-fill" style="{{sty.weightBar(item.weight, item.color)}}"></view></view>
+                <view class="wr-knob" style="{{sty.pctL(item.weight)}}"></view>
+              </view>
+              <text class="h5-b">{{item.weight}}%</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="pep" style="margin-top: 30.8rpx">
+        <view class="ava" style="width:80rpx;height:80rpx"><image class="h5-img" src="{{fcAva}}" mode="aspectFill" /></view>
+        <view><view class="bub" id="fcBub">{{forecast}}</view></view>
+      </view>
+      <view class="h5-btn btn-full" data-act="next2" bindtap="onNext2">下一步 · 确认拆解</view>
+    </block>
+
+    <!-- 第 3 步：确认拆解 -->
+    <block wx:elif="{{step === 3}}">
+      <block wx:if="{{loading}}">
+        <view class="goal-card card" style="margin-top: 30.8rpx">
+          <view class="gl">学习目标</view>
+          <view class="gt">{{goal}}</view>
+          <view class="gs">周期 <text class="h5-span b">{{days}}</text> 天 · 每日投入 <text class="h5-span b">{{minutes}}</text> 分钟 · 休息日 <text class="h5-span b">{{restDaysLabel}}</text></view>
+        </view>
+        <view class="ai-note" style="margin-top: 44rpx"><view class="ai-dot"></view><text>{{loadLine}}</text></view>
+        <view class="ai-load" style="margin-top: 26.4rpx"><view class="h5-i" style="{{sty.pctW(loadPct)}}"></view></view>
+        <view wx:if="{{waitLine}}" class="wiz-wait-line">{{waitLine}}</view>
+        <canvas type="2d" id="splitTree" class="split-tree"></canvas>
+        <view wx:if="{{waitQuote}}" class="wiz-wait-quote">{{waitQuote}}</view>
+      </block>
+      <block wx:elif="{{aiFailed}}">
+        <view class="goal-card card" style="margin-top: 30.8rpx">
+          <view class="gl">学习目标</view>
+          <view class="gt">{{goal}}</view>
+          <view class="gs">周期 <text class="h5-span b">{{days}}</text> 天 · 每日投入 <text class="h5-span b">{{minutes}}</text> 分钟 · 休息日 <text class="h5-span b">{{restDaysLabel}}</text></view>
+        </view>
+        <view class="ai-fail card">
+          <view class="af-t">拆解没有完成</view>
+          <view class="af-d">AI 这次没有把整份计划拆完。已经生成成功的批次不会重复占用当天的 5 个计划额度，可以点下面的「重试」重新拆解。</view>
+          <view wx:if="{{failDetail}}" class="af-s">{{failDetail}}</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="goal-card card" style="margin-top: 30.8rpx">
+          <view class="gl">学习目标</view>
+          <view class="gt">{{goal}}</view>
+          <view class="gs">周期 <text class="h5-span b">{{days}}</text> 天 · 每日投入 <text class="h5-span b">{{minutes}}</text> 分钟 · 休息日 <text class="h5-span b">{{restDaysLabel}}</text></view>
+        </view>
+        <view class="sec-head"><text class="st">{{splitSummary}}</text><text class="h5-span toggle-all" data-act="toggleAll" bindtap="onToggleAll">{{toggleAllText}}</text></view>
+        <view class="card" style="padding: 26.4rpx">
+          <view wx:for="{{topics}}" wx:key="id" class="cand {{item.on ? '' : 'off'}}" data-topic="{{item.id}}" data-id="{{item.id}}" bindtap="onTopicTap">
+            <view class="chk2 {{item.on ? '' : 'off'}}"><image class="chk-ic" src="/assets/icons/check.png" /></view>
+            <view class="ct">{{item.name}}<text class="h5-small">{{item.meta}}</text><view class="peek1">{{item.peek}}</view></view>
+            <text class="h5-span cm">{{item.min}} min</text>
+          </view>
+        </view>
+        <view class="pie-card card">
+          <view class="pie" style="{{pieStyle}}"><text class="h5-b">{{totalMin}}</text></view>
+          <view class="legend">
+            <view wx:for="{{legend}}" wx:key="name" class="li"><view class="d ln" style="background:{{item.color}}"></view>{{item.name}}<text class="h5-b">{{item.pct}}%</text></view>
+          </view>
+        </view>
+        <view wx:if="{{aiStateNote}}" class="ai-note" style="margin-top: 26.4rpx"><view class="ai-dot"></view><text>{{aiStateNote}}</text></view>
+        <view wx:if="{{splitNote}}" class="ai-note" style="margin-top: 26.4rpx"><view class="ai-dot"></view><text>{{splitNote}}</text></view>
+      </block>
+    </block>
+
+    <!-- 第 4 步：计划预览 -->
+    <block wx:else>
+      <view class="pv-leg">
+        <view wx:for="{{legend}}" wx:key="name" class="h5-span"><view class="h5-i" style="background:{{item.color}}"></view><text>{{item.name}}</text></view>
+      </view>
+      <view class="cal-hint">点日期看当天任务 · 休息日那格可直接拖到别的日子</view>
+      <view class="mnav" style="margin: 13.2rpx 0 13.2rpx;justify-content:flex-end">
+        <text class="h5-s" data-pvm="-1" data-d="-1" bindtap="onPvMonth">‹</text>
+        <text class="h5-b">{{monthLabel}}</text>
+        <text class="h5-s" data-pvm="1" data-d="1" bindtap="onPvMonth">›</text>
+      </view>
+      <view class="cal2 card">
+        <block wx:for="{{calCells}}" wx:key="id">
+          <view wx:if="{{item.blank}}" class="h5-i blank"></view>
+          <view wx:elif="{{item.out}}" class="h5-i out"><text class="h5-s">{{item.d}}</text></view>
+          <view wx:elif="{{item.rest}}" class="h5-i rest drag pv-cell {{item.today ? 'today' : ''}} {{item.selected ? 'on' : ''}} {{dragKey === item.key ? 'dragging' : ''}} {{dragActive ? 'drop-target' : ''}} {{hiKey === item.key ? 'drop-hi' : ''}}" data-pday="{{item.key}}" data-key="{{item.key}}" bindtouchstart="onPvRestStart" catchtouchmove="onPvRestMove" bindtouchend="onPvRestEnd" bindtouchcancel="onPvRestEnd" bindtap="onPvDayTap"><text class="h5-s">{{item.d}}</text></view>
+          <view wx:else class="h5-i pv-cell {{item.has ? '' : 'off0'}} {{item.over ? 'over' : ''}} {{item.today ? 'today' : ''}} {{item.selected ? 'on' : ''}} {{dragActive ? 'drop-target' : ''}} {{hiKey === item.key ? 'drop-hi' : ''}}" data-pday="{{item.key}}" data-key="{{item.key}}" bindtap="onPvDayTap">
+            <text class="h5-s">{{item.d}}</text>
+            <view wx:if="{{item.has}}" class="db" style="background:{{item.color}}"></view>
+          </view>
+        </block>
+      </view>
+      <view wx:if="{{!pvHasSelection}}" class="pvpanel pvpanel-empty">
+        <view class="pv-hint">点击日期查看该日的任务项</view>
+      </view>
+      <view wx:else class="pvpanel">
+        <view class="pv-ph"><text class="h5-b">{{pvTitle}}</text><text class="h5-span">{{pvMeta}}</text></view>
+        <block wx:if="{{pvItems.length}}">
+          <view class="pv-list">
+            <view wx:for="{{pvItems}}" wx:key="id" class="pv-li">
+              <view class="dot" style="background:{{item.color}}"></view>
+              <view class="pv-t"><text class="h5-b">{{item.seqBadge}} {{item.title}}</text><text class="h5-small">{{item.topic}}</text></view>
+              <text class="st-tag">{{item.minutes}} min</text>
+            </view>
+          </view>
+        </block>
+        <view wx:else class="pv-hint">{{pvEmpty}}</view>
+      </view>
+      <view class="pep" style="margin-top: 30.8rpx">
+        <view class="ava {{pvMood}}" style="width:80rpx;height:80rpx"><image class="h5-img" src="{{pepAva}}" mode="aspectFill" /></view>
+        <view><view class="bub">共 <text class="h5-em">{{pvCount}} 项</text>，铺在 {{pvLayoutText}}{{pvOverNote}}</view></view>
+      </view>
+      <view class="h5-btn btn-full" id="tourEnable" data-act="enable" bindtap="onEnable">启用计划</view>
+    </block>
+  </view>
+
+  <view wx:if="{{dragActive}}" class="drag-ghost" style="left:{{ghostX}}px;top:{{ghostY}}px">休息日</view>
+
+  <!-- 冲突弹层 -->
+  <view wx:if="{{conflictOpen}}" class="overlay bottom on" bindtap="closeConflict" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <block wx:if="{{conflictMode === 'full'}}">
+        <view class="sh-title">未来一年都排满了<text class="h5-small">并行上限 2 个</text></view>
+        <view class="h5-p fnote2" style="margin-top: 22rpx">{{conflictIntro}}</view>
+      </block>
+      <block wx:else>
+        <view class="sh-title">这段时间已有两个计划并行<text class="h5-small">并行上限 2 个</text></view>
+        <view class="timeline" style="grid-template-columns:repeat({{timelineCols}},1fr)">
+          <view wx:for="{{timelineCells}}" wx:key="i" class="h5-i tl {{item.cls}} {{item.mark ? 'mark' : ''}} {{item.today ? 'today' : ''}}"></view>
+        </view>
+        <view class="tl-axis"><text class="h5-span">{{timelineFrom}}</text><text class="h5-span">今天</text><text class="h5-span">{{timelineTo}}</text></view>
+        <view class="sh-lb">撞上的计划</view>
+        <block wx:if="{{conflictHits.length}}">
+          <view wx:for="{{conflictHits}}" wx:key="name" class="slot-row"><view class="dot"></view><text class="h5-b">{{item.name}}</text><text class="h5-small">{{item.range}}</text></view>
+        </block>
+        <block wx:else><view class="h5-p fnote2">—</view></block>
+        <view class="rec-box">
+          <view class="rec-t">起始日修改至</view>
+          <view class="rec-d"><text class="h5-b">{{conflictRecLabel}}</text></view>
+          <view class="rec-s">那天起最多只有一个老计划在跑，排得下</view>
+        </view>
+        <view class="h5-p fnote2">只挪时段：期限 {{days}} 天、每日投入、知识点和任务项都不变。</view>
+        <view class="h5-btn btn-full" id="useRec" data-act="useRec" bindtap="onConflictUse" style="width:100%;margin-top: 26.4rpx">按 {{conflictRecMd}} 启用</view>
+        <view class="btn-row2" style="margin: 22rpx 0 0">
+          <view class="h5-btn btn-ghost" data-act="pick" bindtap="onConflictPick">换个日子</view>
+          <view class="h5-btn btn-ghost" data-act="pending" bindtap="onConflictPending">先存起来</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 选起始日 -->
+  <view wx:if="{{pickOpen}}" class="overlay bottom on" bindtap="closePick" catchtouchmove="noop">
+    <view class="sheet" id="pickSheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">选起始日<text class="h5-small">灰掉的日子排不下</text></view>
+      <view class="mnav" style="justify-content:space-between;margin: 26.4rpx 0 17.6rpx">
+        <text class="h5-s" data-pm="-1" bindtap="onPickMonth">‹</text>
+        <text class="h5-b">{{pickLabel}}</text>
+        <text class="h5-s" data-pm="1" bindtap="onPickMonth">›</text>
+      </view>
+      <view class="cal3" id="pmGrid">
+        <block wx:for="{{pickCells}}" wx:key="idx">
+          <view wx:if="{{item.blank}}" class="h5-i blank"></view>
+          <view wx:else class="h5-i {{item.cls}} {{item.on ? 'on' : ''}}" data-k="{{item.key}}" bindtap="onPickDay"><text class="h5-s">{{item.day}}</text></view>
+        </block>
+      </view>
+      <view class="pick-msg {{pickBad ? 'bad' : ''}}" id="pickMsg">{{pickMsg}}</view>
+      <view class="h5-btn btn-full {{pickOk ? '' : 'off'}}" id="pickOk" bindtap="onPickOk" style="width:100%;margin-top: 26.4rpx">确定</view>
+    </view>
+  </view>
+
+  <!-- 退出新建计划 -->
+  <view wx:if="{{confirmOpen}}" class="overlay on" bindtap="closeConfirm" catchtouchmove="noop">
+    <view class="modal" catchtap="noop">
+      <text class="h5-b">{{confirmTitle}}</text>
+      <view class="h5-p">{{confirmText}}</view>
+      <view class="mrow">
+        <view class="h5-btn mb ghost" bindtap="closeConfirm">{{confirmCancel}}</view>
+        <view class="h5-btn mb" bindtap="confirmExit">{{confirmOkText}}</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{step === 3 && !loading}}" class="wiz-preview-dock">
+    <view wx:if="{{aiFailed}}" class="h5-btn btn-full" data-act="retrySplit" bindtap="onRetrySplit">重试</view>
+    <view wx:else class="h5-btn btn-full" id="tourToPreview" data-act="toPreview" bindtap="onToPreview">生成预览</view>
+  </view>
+<badge-toast id="badgeToast" />
+  <tour-guide id="tourGuide" bind:advance="onTourAdvance" bind:skip="onTourSkip" />
+</view>

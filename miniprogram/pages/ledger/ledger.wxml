@@ -1,0 +1,189 @@
+<view class="view">
+  <view class="scroll">
+    <view class="nav-space" style="height:{{navTop}}px"></view>
+    <block wx:if="{{isEmpty}}">
+      <view class="topbar" style="padding-right:{{capsulePad}}px">
+        <view class="topbar-texts">
+          <view class="h1">书架</view>
+          <text class="h5-small topbar-sub">在读、待读、已归档，都在这儿</text>
+        </view>
+      </view>
+      <view class="empty">
+        <view class="empty-ic">▤</view>
+        <text class="h5-b">书架还是空的</text>
+        <view class="h5-p">新建一个计划，它就会出现在第一层「在读」里；读完的书会归到第二层。</view>
+        <view class="h5-btn btn-full" data-act="wizard" bindtap="goWizard" style="margin-top: 39.6rpx">去新建计划</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="topbar" style="padding-right:{{capsulePad}}px">
+        <view class="topbar-texts">
+          <view class="h1">书架</view>
+          <text class="h5-small topbar-sub">在读、待读、已归档，都在这儿</text>
+        </view>
+        <view class="topacts tri" style="right:{{capsulePad}}px">
+          <view class="trash-ic" data-act="trash" bindtap="openTrash">
+            <image class="ico" src="/assets/icons/trash.png" />
+            <text wx:if="{{trashCount > 0}}" class="n">{{trashCount}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="bookcase">
+        <view class="case-row">
+          <view class="rowhead"><text class="h5-span lv">第一层 · 在读 · 待读</text></view>
+          <view class="case-books">
+            <block wx:for="{{live}}" wx:key="id">
+              <view class="bk{{item.cls}} {{item.color}}" style="width:{{item.w}}rpx;height:{{item.h}}rpx" data-book="{{item.id}}" bindtap="onBookTap">
+                <view class="sdot"></view>
+                <text wx:if="{{item.waiting}}" class="wtag">待读</text>
+                <text class="t">{{item.name}}</text>
+              </view>
+            </block>
+          </view>
+          <view class="plank"></view>
+        </view>
+        <view class="case-row">
+          <view class="rowhead"><text class="h5-span lv">第二层 · 已归档 · 只读</text></view>
+          <view class="case-books">
+            <block wx:for="{{done}}" wx:key="id">
+              <view class="bk {{item.color}}" style="width:{{item.w}}rpx;height:{{item.h}}rpx" data-book="{{item.id}}" bindtap="onBookTap">
+                <text class="t">{{item.name}}</text>
+              </view>
+            </block>
+          </view>
+          <view class="plank"></view>
+        </view>
+      </view>
+
+      <view class="badges card" style="margin-top: 30.8rpx">
+        <view class="bt" style="margin-top: 4.4rpx">徽章墙<text class="h5-span">点击章面看详情</text></view>
+
+        <view class="bt2">第一次 · 全局只亮一次<text class="h5-span">{{firstOn}} / {{firstTotal}}</text></view>
+        <view class="brow">
+          <view wx:for="{{firstBadges}}" wx:key="name" class="bw {{item.on ? '' : 'off'}}" data-name="{{item.name}}" data-desc="{{item.desc}}" data-state="{{item.state}}" data-on="{{item.onFlag}}" bindtap="onBadgeTap">
+            <view class="stamp bstamp {{item.on ? 'lit' : 'q'}}"><image class="badge-img" src="{{item.src}}" /></view>
+            <text class="h5-small">{{item.date}}</text>
+          </view>
+        </view>
+
+        <view class="bt2">计划内 · 按类型计数<text class="h5-span">先总后分</text></view>
+        <view class="brow">
+          <view wx:for="{{planBadges}}" wx:key="name" class="bw" data-name="{{item.name}}" data-desc="{{item.desc}}" data-state="{{item.state}}" data-on="{{item.onFlag}}" bindtap="onBadgeTap">
+            <view class="stamp bstamp {{item.on ? 'lit' : 'q'}}">
+              <image class="badge-img" src="{{item.src}}" />
+              <text wx:if="{{item.n}}" class="h5-i bs-n">×{{item.n}}</text>
+            </view>
+          </view>
+        </view>
+
+        <block wx:if="{{skillBadges.length}}">
+          <view class="bt2">技能等级 · 跨计划累计<text class="h5-span">已获得等级均展示</text></view>
+          <view class="brow">
+            <view wx:for="{{skillBadges}}" wx:key="name" class="bw" data-name="{{item.name}}" data-desc="{{item.desc}}" data-state="{{item.state}}" data-on="{{item.onFlag}}" bindtap="onBadgeTap">
+              <view class="stamp bstamp {{item.on ? 'lit' : 'q'}}"><image class="badge-img" src="{{item.src}}" /></view>
+              <text class="h5-small skill-sub">{{item.sub}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </block>
+  </view>
+
+  <view class="dock">
+    <tabbar-h5 current="ledger" />
+  </view>
+
+  <!-- 徽章详情 -->
+  <view wx:if="{{badgeOpen}}" class="overlay on" bindtap="closeBadge" catchtouchmove="noop">
+    <view class="modal bdetail" catchtap="noop">
+      <view class="bd-head">
+        <text class="h5-b">{{badgeName}}</text>
+        <text class="h5-em bd-state {{badgeOn ? 'on' : ''}}">{{badgeState}}</text>
+      </view>
+      <view class="h5-p">{{badgeDesc}}</view>
+    </view>
+  </view>
+
+  <!-- 回收站 -->
+  <view wx:if="{{trashOpen}}" class="overlay bottom on" bindtap="closeTrash" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">回收站<text class="h5-small">删掉的已归档手账 · 7 天内可恢复</text></view>
+      <block wx:if="{{trashList.length}}">
+        <view wx:for="{{trashList}}" wx:key="id" class="tr-row">
+          <view class="h5-div"><text class="h5-b">{{item.name}}</text><text class="h5-small">{{item.range}} · 还剩 {{item.daysLeft}} 天</text></view>
+          <view class="h5-btn mini-btn" data-id="{{item.id}}" bindtap="onTrashRestore">恢复</view>
+          <view class="h5-btn mini-btn danger" data-id="{{item.id}}" bindtap="onTrashPurge">彻底删除</view>
+        </view>
+      </block>
+      <block wx:else><view class="h5-p empty-txt">空的。已归档的手账删掉后会先放这儿，7 天内都能捞回来。</view></block>
+    </view>
+  </view>
+
+  <!-- 待读计划开启 -->
+  <view wx:if="{{startOpen}}" class="overlay bottom on" bindtap="closeStart" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">{{swPaused ? '继续这个计划' : '先看看排出来什么样'}}<text class="h5-small">{{swName}}</text></view>
+      <view class="wait-start" data-act="pickstart" bindtap="onWaitPickStart">
+        <view class="ws-l"><text class="h5-span">起始日</text><text class="h5-b">{{swStartLabel}}</text></view>
+        <text class="h5-span ws-go">改 ›</text>
+      </view>
+      <view wx:if="{{!swFit}}" class="ws-warn">这天排不下，已经有 2 个计划在并行。<block wx:if="{{swRec}}">最近的空档是 <text class="h5-b">{{swRecLabel}}</text> <text class="h5-span ws-use" data-rec="{{swRec}}" bindtap="onWaitUseRec">改到那天</text></block><block wx:else>未来一年都没有空档。</block></view>
+      <block wx:if="{{swFit}}">
+        <view class="sh-kpi">
+          <view class="h5-div"><text class="h5-b">{{swItems}}</text><text class="h5-small">任务项</text></view>
+          <view class="h5-div"><text class="h5-b">{{swActiveDays}}</text><text class="h5-small">活跃日</text></view>
+          <view class="h5-div"><text class="h5-b">{{swMinutes}}</text><text class="h5-small">分钟/天</text></view>
+        </view>
+        <view class="day-list">
+          <view wx:for="{{swFirstDays}}" wx:key="key" class="day-li">
+            <view class="dot" style="background:{{item.color}}"></view>
+            <view class="dl-t"><text class="h5-b">{{item.label}} · {{item.count}} 项</text><text class="h5-small">{{item.sub}}</text></view>
+            <text class="st-tag">{{item.min}} min</text>
+          </view>
+        </view>
+        <view class="h5-p fnote2" style="margin-top: 22rpx">启用后从 {{swStartLabel}} 开始，想调随时改。</view>
+      </block>
+      <view class="h5-btn btn-full {{swFit ? '' : 'off'}}" id="doStart" bindtap="onWaitUse" style="width:100%;margin-top: 13.2rpx">就这样，启用</view>
+    </view>
+  </view>
+
+  <!-- 选起始日 -->
+  <view wx:if="{{pickOpen}}" class="overlay bottom on" bindtap="closePick" catchtouchmove="noop">
+    <view class="sheet" id="pickSheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">选起始日<text class="h5-small">灰掉的日子排不下</text></view>
+      <view class="mnav" style="justify-content:space-between;margin: 26.4rpx 0 17.6rpx">
+        <text class="h5-s" data-pm="-1" bindtap="onPickMonth">‹</text>
+        <text class="h5-b">{{pickLabel}}</text>
+        <text class="h5-s" data-pm="1" bindtap="onPickMonth">›</text>
+      </view>
+      <view class="cal3" id="pmGrid">
+        <block wx:for="{{pickCells}}" wx:key="idx">
+          <view wx:if="{{item.blank}}" class="h5-i blank"></view>
+          <view wx:else class="h5-i {{item.cls}} {{item.on ? 'on' : ''}}" data-k="{{item.key}}" bindtap="onPickDay"><text class="h5-s">{{item.day}}</text></view>
+        </block>
+      </view>
+      <view class="pick-msg {{pickBad ? 'bad' : ''}}" id="pickMsg">{{pickMsg}}</view>
+      <view class="h5-btn btn-full {{pickOk ? '' : 'off'}}" id="pickOk" bindtap="onPickOk" style="width:100%;margin-top: 26.4rpx">确定</view>
+    </view>
+  </view>
+
+  <!-- H5 confirmModal -->
+  <view wx:if="{{confirmOpen}}" class="overlay on" bindtap="closeConfirm" catchtouchmove="noop">
+    <view class="modal" catchtap="noop">
+      <text class="h5-b">{{confirmTitle}}</text>
+      <view class="h5-p">{{confirmText}}</view>
+      <view class="mrow">
+        <view class="h5-btn mb ghost" bindtap="closeConfirm">{{confirmCancel}}</view>
+        <view class="h5-btn mb" bindtap="confirmOk">{{confirmOkText}}</view>
+      </view>
+    </view>
+  </view>
+<badge-toast id="badgeToast" />
+  <tour-guide id="tourGuide" bind:advance="onTourAdvance" bind:skip="onTourSkip" />
+  <page-loading show="{{pageLoading}}" />
+</view>

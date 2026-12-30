@@ -1,0 +1,30 @@
+<body class="app">
+  <aside class="side">
+    <h2>拆个计划 · 拆解实验 D<span>副本</span></h2>
+    <p class="hint">11 屏静态稿已合成为一个可操作的手机 App：底栏四个 Tab + 正中「问问阿拆」，向导、任务详情、手账、结算按流程进入。下面的索引可以直接跳到任意一屏。AI 拆解会经服务端代理自动启用；代理不可用时自动回落本地引擎。</p>
+    <div class="ai-probe" id="aiProbe"><i></i><span>AI 通道 · 检测中…</span></div>
+    <div class="testbar" id="testbar">
+      <span>模拟今天</span><b id="simDate"></b>
+      <div class="tb-btns">
+        <button id="nextDay" type="button">推进下一日</button>
+        <button id="realDay" type="button">回到今天</button>
+      </div>
+    </div>
+    <div id="sideList"></div>
+    <div class="foot">数据存在本机 localStorage：打卡、顺延、拖拽调整刷新后都还在。<br>要清空所有数据、回到第一次打开的状态，点下面的按钮。</div>
+    <span class="reset" id="resetDemo">清空所有数据</span>
+  </aside>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gMain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6A45F"/><stop offset="100%" stop-color="#E47B3C"/></linearGradient>
+    <linearGradient id="gL1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8B273"/><stop offset="100%" stop-color="#EC9150"/></linearGradient>
+    <linearGradient id="gL3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F08E4C"/><stop offset="100%" stop-color="#D96E30"/></linearGradient>
+    <linearGradient id="gL4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8824A"/><stop offset="100%" stop-color="#C95F28"/></linearGradient>
+  </defs></svg>
+  <div class="phone" id="phone">
+    <div id="stack"></div>
+    <div id="toastBox"></div>
+    <div id="layer"></div>
+    <div id="coach"></div>
+    <div id="badgeToast"></div>
+    <div class="homebar"></div>
+  </div>

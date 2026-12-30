@@ -1,0 +1,42 @@
+<view class="view">
+  <view class="chatwrap">
+    <view style="padding: 22rpx 35.2rpx 0">
+      <view class="navbar" style="margin-top:{{statusBar}}px;padding-right:{{navRight}}px">
+        <view style="width:76rpx"></view>
+        <view class="nt">问问阿拆</view>
+        <view class="stepno"><view class="h5-span online">在线</view></view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y enable-flex class="chat-body" scroll-into-view="{{scrollTarget}}" scroll-with-animation enhanced show-scrollbar="{{false}}">
+      <view class="day-sep">{{daySep}}</view>
+      <block wx:for="{{msgs}}" wx:key="id">
+        <view wx:if="{{item.who === 'sys'}}" class="sys-line" id="{{item.id}}">{{item.text}}</view>
+        <view wx:elif="{{item.who === 'me'}}" class="msg me" id="{{item.id}}"><view class="bub">{{item.text}}</view></view>
+        <view wx:else class="msg az" id="{{item.id}}">
+          <view class="ava {{item.mood}}" style="width:68rpx;height:68rpx"><image class="h5-img" src="{{item.ava}}" mode="aspectFill" /></view>
+          <view class="bub">{{item.text}}</view>
+        </view>
+      </block>
+      <view wx:if="{{typing}}" class="msg az" id="chatTyping">
+        <view class="ava" style="width:68rpx;height:68rpx"><image class="h5-img" src="/assets/ava/ava-main.jpg" mode="aspectFill" /></view>
+        <view class="bub typing"><view class="h5-i"></view><view class="h5-i"></view><view class="h5-i"></view></view>
+      </view>
+      <view id="chBottom" class="chat-anchor"></view>
+    </scroll-view>
+
+    <view class="chat-quota">今日对话剩余 <text class="h5-b">{{quotaLeft}}</text>/{{quotaLimit}} 次</view>
+    <view class="chip-row">
+      <view wx:for="{{chips}}" wx:key="*this" class="h5-span chip" data-v="{{item}}" data-ask="{{item}}" bindtap="onChip">{{item}}</view>
+    </view>
+    <view class="chat-input">
+      <input class="chat-inp" maxlength="1000" placeholder="问问阿拆，或者让我帮你调计划…" placeholder-class="chat-ph" value="{{input}}" bindinput="onInput" bindconfirm="onSend" confirm-type="send" adjust-position="{{true}}" cursor-spacing="24" />
+      <view class="send" data-act="send" bindtap="onSend"><image class="send-ic" src="/assets/icons/send.png" /></view>
+    </view>
+
+    <view class="dock" style="position:static;margin:0 26rpx calc(40rpx + env(safe-area-inset-bottom));">
+      <tabbar-h5 current="chat" />
+    </view>
+  </view>
+<badge-toast id="badgeToast" />
+</view>

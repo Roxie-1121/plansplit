@@ -1,0 +1,183 @@
+<view class="view">
+  <view class="scroll" style="padding-bottom:calc(380rpx + env(safe-area-inset-bottom))">
+    <view class="nav-space" style="height:{{navTop}}px"></view>
+    <block wx:if="{{!hasPlan}}">
+      <view class="topbar" style="padding-right:{{capsulePad}}px"><view class="topbar-texts"><view class="h1">打卡</view></view></view>
+      <view class="empty">
+        <view class="empty-ic">◎</view>
+        <text class="h5-b">{{emptyTitle}}</text>
+        <view class="h5-p">{{emptyDesc}}</view>
+        <view wx:for="{{emptyBtns}}" wx:for-item="b" wx:key="label" class="h5-btn {{b.cls}}" data-act="{{b.act}}" data-id="{{b.id}}" bindtap="onEmptyBtn" style="margin-top:{{b.mt}}rpx">{{b.label}}</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="topbar" style="padding-right:{{capsulePad}}px">
+        <view class="topbar-texts">
+          <view class="h1">打卡</view>
+          <text class="h5-small topbar-sub">{{todayLabel}} · 第 <text class="h5-b dnum">{{dayIdx}}</text> / <text class="h5-b dnum">{{days}}</text> 天</text>
+        </view>
+        <view class="topacts tri" style="right:{{capsulePad}}px">
+          <view class="trash-ic main" data-act="focus" bindtap="onFocusTap"><image class="ico" src="/assets/icons/timer.png" /></view>
+          <view class="trash-ic" data-act="note" bindtap="openNote"><image class="ico" src="/assets/icons/note.png" /></view>
+        </view>
+      </view>
+
+      <view wx:if="{{tabs.length > 1}}" class="plantabs">
+        <view wx:for="{{tabs}}" wx:for-item="tab" wx:key="id" class="ptab2 {{tab.color}} {{tab.active ? 'active' : ''}}" data-id="{{tab.id}}" bindtap="onSwitchPlan">
+          <text class="h5-b">{{tab.name}}</text>
+          <text class="h5-small">{{tab.sub}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{focusBar}}" class="focusbar {{focusBarPaused ? 'paused' : ''}}" data-act="focusBar" bindtap="onFocusBar">
+        <view class="focusbar-dot"></view>
+        <text class="h5-b focusbar-time">{{focusBar}}</text>
+        <text class="h5-span focusbar-go">回到专注</text>
+      </view>
+
+      <view class="pep">
+        <view class="ava {{pepMood}}" style="width:80rpx;height:80rpx"><image class="h5-img" src="{{pepAva}}" mode="aspectFill" /></view>
+        <view><view class="bub">{{pepText}}</view></view>
+      </view>
+
+      <view class="overview card">
+        <view class="ring" style="background:conic-gradient(var(--orange) 0 {{ringDeg}}deg, var(--track) {{ringDeg}}deg 360deg);">
+          <text class="h5-b">{{doneN}}<text class="h5-i">/{{totalN}}</text></text>
+        </view>
+        <view class="ov-num">
+          <view class="big">今日完成<text class="h5-b">{{doneN}}</text>项<text class="h5-i"> · {{ovRemain}}</text></view>
+          <view class="sub">剩余 <text class="h5-span b">{{leftMin}}</text> 分钟 · 积压 <text class="h5-span b">{{backlog}}</text> 分钟</view>
+        </view>
+      </view>
+
+      <view class="mul-hint">长按任务卡进入多选 · 点击任务卡可进行任务再拆解</view>
+
+      <view wx:if="{{totalN === 0}}" class="rest-empty">
+        <view class="rest-ill">
+          <view class="rest-steam s1"></view>
+          <view class="rest-steam s2"></view>
+          <view class="rest-leaf"></view>
+          <view class="rest-cup"></view>
+          <view class="rest-handle"></view>
+          <view class="rest-saucer"></view>
+        </view>
+        <text class="rest-t">今日无任务</text>
+      </view>
+
+      <block wx:for="{{groups}}" wx:for-item="grp" wx:for-index="gi" wx:key="stack">
+        <view class="stack {{gi % 2 ? 'orange' : ''}}">
+          <view class="stack-head">
+            <view class="dot" style="background:{{grp.color}}"></view>
+            <text class="sname">{{grp.stack}}</text>
+            <text class="smin">{{grp.count}} 项 · {{grp.min}} MIN</text>
+          </view>
+          <view class="tlist">
+            <view wx:for="{{grp.items}}" wx:for-item="task" wx:key="id" class="task {{task.done ? 'done' : ''}} {{task.selected ? 'sel' : ''}}" data-id="{{task.id}}" bindtap="onTaskTap" bindlongpress="onTaskLong">
+              <view class="chk" data-id="{{task.id}}" catchtap="onCheckTap"><image class="chk-ic" src="/assets/icons/check.png" /></view>
+              <view class="tinfo">
+                <view class="tname"><text class="no">{{task.seq}}</text>{{task.title}}</view>
+                <view class="tsub">
+                  <text wx:if="{{task.kindLabel}}" class="kind-tag">{{task.kindLabel}}</text><text class="kp">{{task.stack}} · {{task.topic}}</text>
+                  <text wx:if="{{task.deferred}}" class="defer-tag">已顺延 {{task.deferDays}} 天</text>
+                  <text wx:if="{{task.done}}" class="st-tag ok">已完成</text>
+                  <text wx:elif="{{task.steps}}" class="st-tag">已拆 {{task.steps}} 步</text>
+                </view>
+              </view>
+              <view class="mins">{{task.minutes}}<text class="h5-i">min</text></view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <view wx:if="{{doneGroup}}" class="stack done-stack">
+        <view class="stack-head">
+          <view class="dot" style="background:#9BB59E"></view>
+          <text class="sname">已完成</text>
+          <text class="smin">{{doneGroup.count}} 项 · {{doneGroup.min}} MIN</text>
+        </view>
+        <view class="tlist">
+          <view wx:for="{{doneGroup.items}}" wx:for-item="task" wx:key="id" class="task done {{task.selected ? 'sel' : ''}}" data-id="{{task.id}}" bindtap="onTaskTap" bindlongpress="onTaskLong">
+            <view class="chk" data-id="{{task.id}}" catchtap="onCheckTap"><image class="chk-ic" src="/assets/icons/check.png" /></view>
+            <view class="tinfo">
+              <view class="tname"><text class="no">{{task.seq}}</text>{{task.title}}</view>
+              <view class="tsub">
+                <text wx:if="{{task.kindLabel}}" class="kind-tag">{{task.kindLabel}}</text><text class="kp">{{task.stack}} · {{task.topic}}</text>
+                <text wx:if="{{task.deferred}}" class="defer-tag">已顺延 {{task.deferDays}} 天</text>
+                <text class="st-tag ok">已完成</text>
+              </view>
+            </view>
+            <view class="mins">{{task.minutes}}<text class="h5-i">min</text></view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="dock">
+    <block wx:if="{{!hasPlan}}">
+      <tabbar-h5 current="checkin" />
+    </block>
+    <block wx:else>
+      <block wx:if="{{multiMode}}">
+        <view class="mbar">
+          <view class="h5-btn mb ghost" data-mact="cancel" data-act="cancel" bindtap="onMultiAct">取消</view>
+          <view class="h5-btn mb ghost" data-mact="defer" data-act="defer" bindtap="onMultiAct">顺延</view>
+          <view class="h5-btn mb" data-mact="done" data-act="done" bindtap="onMultiAct">完成 {{multiCount}} 项</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="settlebar"><view class="h5-btn btn-settle {{settleClass}}" data-act="settle" bindtap="onSettleTap">{{settleText}}</view></view>
+      </block>
+      <view style="height:18rpx"></view>
+      <tabbar-h5 current="checkin" />
+    </block>
+  </view>
+
+  <view wx:if="{{settleOpen}}" class="overlay bottom on" bindtap="closeSheets" catchtouchmove="noop">
+    <view class="sheet settle-sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">结算 · {{settleTitle}}（第 {{settleDay}} 天）<text class="h5-small">{{settleDay}}/{{settleDays}}</text></view>
+      <view wx:if="{{settlePep}}" class="pep sh-pep">
+        <view class="ava {{settlePepMood}}" style="width:68rpx;height:68rpx"><image class="h5-img" src="{{settlePepAva}}" mode="aspectFill" /></view>
+        <view><view class="bub">{{settlePep}}</view></view>
+      </view>
+      <view class="sh-kpi">
+        <view class="h5-div"><text class="h5-b">{{settleDone}}</text><text class="h5-small">完成（项）</text></view>
+        <view class="h5-div"><text class="h5-b">{{settleDeferredIn}}</text><text class="h5-small">顺延来的</text></view>
+        <view class="h5-div"><text class="h5-b">{{settleMin}}</text><text class="h5-small">共投入（分钟）</text></view>
+      </view>
+      <view class="sh-lb">今日手记<text class="h5-span sh-lb-hint">一句话就够</text></view>
+      <textarea class="sh-note2" maxlength="80" placeholder="今天学到了什么？写一句就够了…（80 字内）" value="{{settleNote}}" bindinput="onSettleNoteInput" auto-height></textarea>
+      <view class="sh-lb">今日贴纸<text class="h5-span sh-lb-hint">选 3 个贴到手账上 · 可不选</text><text class="sh-lb-link" bindtap="onStickerShuffle">换一批</text></view>
+      <view class="stk-pick">
+        <view wx:for="{{sheetStickers}}" wx:key="e" class="h5-btn stk-b {{item.on ? 'on' : ''}}" data-e="{{item.e}}" bindtap="onStickerTap">{{item.e}}</view>
+      </view>
+      <view class="h5-btn btn-full settle-save" bindtap="saveSettle">保存结算</view>
+    </view>
+  </view>
+
+  <view wx:if="{{noteOpen}}" class="overlay bottom on" bindtap="closeSheets" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sh-bar"></view>
+      <view class="sh-title">{{noteTitle}}<text class="h5-small">随时可写 · 不用等打卡做完</text></view>
+      <textarea class="sh-note2" maxlength="80" placeholder="今天学到了什么？一句话就够…（80 字内）" value="{{noteText}}" bindinput="onNoteInput" auto-height></textarea>
+      <view class="h5-btn btn-full" style="width:100%;margin-top: 30.8rpx" bindtap="saveNote">保存手记</view>
+    </view>
+  </view>
+
+  <view wx:if="{{confirmOpen}}" class="overlay on" bindtap="closeConfirm" catchtouchmove="noop">
+    <view class="modal" catchtap="noop">
+      <text class="h5-b">{{confirmTitle}}</text>
+      <view class="h5-p">{{confirmText}}</view>
+      <view class="mrow">
+        <view class="h5-btn mb ghost" bindtap="closeConfirm">{{confirmCancel}}</view>
+        <view class="h5-btn mb" bindtap="confirmOk">{{confirmOkText}}</view>
+      </view>
+    </view>
+  </view>
+<focus-sheet id="focusSheet" bind:runner="onFocusRunner" bind:begin="onFocusBegin" />
+<badge-toast id="badgeToast" />
+  <tour-guide id="tourGuide" bind:advance="onTourAdvance" bind:skip="onTourSkip" />
+  <page-loading show="{{pageLoading}}" />
+</view>
